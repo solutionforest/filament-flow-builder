@@ -1,6 +1,6 @@
 # Filament Flow Builder
 
-[![Packagist Version](https://img.shields.io/packagist/v/solutionforest/filament-flow-builder.svg?label=packagist)](https://packagist.org/packages/solutionforest/filament-flow-builder)
+[![Latest tag](https://img.shields.io/github/v/tag/solutionforest/filament-flow-builder)](https://github.com/solutionforest/filament-flow-builder/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/php-%5E8.3-777BB4.svg)](https://www.php.net/)
 [![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
@@ -14,7 +14,8 @@
 Card-based **approval and workflow builder for Filament v5**. Define step types and conditions in PHP; let editors design approval chains, review steps and sign-offs in the panel — drag steps, add conditions, set reminders, test a flow, then run it.
 
 ```bash
-composer require solutionforest/filament-flow-builder
+composer config repositories.flow-builder vcs https://github.com/solutionforest/filament-flow-builder
+composer require "solutionforest/filament-flow-builder:^0.5.2"
 php artisan filament:assets
 ```
 
@@ -134,8 +135,11 @@ All of these solve different problems. This summary comes from each project's pu
 
 ## Install
 
+Run these commands in your Laravel app. Composer [reads repositories only from the root project](https://getcomposer.org/doc/05-repositories.md#repository), so add the GitHub source even when another package requires the builder.
+
 ```bash
-composer require solutionforest/filament-flow-builder
+composer config repositories.flow-builder vcs https://github.com/solutionforest/filament-flow-builder
+composer require "solutionforest/filament-flow-builder:^0.5.2"
 php artisan filament:assets
 ```
 
@@ -909,7 +913,7 @@ Open issues and pull requests against **this** repository. See [CONTRIBUTING.md]
 2. **M2: runs in a real CMS.** ✅ Parallel review, presets, reminders, flow settings, "Test it as…", the host trait. A *Settings → Workflows* screen uses the plugin.
 3. **M2.5: richer testing.** ✅ Test mode on the canvas with decisions, explanations, warnings and the host's context.
 4. **M2.6: branches.** ✅ If / else with a path per answer, nested branches, drag between paths, test mode and runner follow the path.
-5. **M3: release.** ✅ Packagist (`solutionforest/filament-flow-builder`). More built-in step types if useful (for example notify-only).
+5. **M3: release.** ✅ [Tagged releases](https://github.com/solutionforest/filament-flow-builder/tags). More built-in step types if useful (for example notify-only).
 
 ## Licence
 

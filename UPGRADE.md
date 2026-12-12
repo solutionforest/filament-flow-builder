@@ -1,5 +1,9 @@
 # Upgrading
 
+## From 0.4 to 0.5
+
+The Composer name and PHP namespace changed in 0.5. Remove the old package requirement, follow the [install instructions](README.md#install) for `solutionforest/filament-flow-builder` and update imports to `SolutionForest\FilamentFlowBuilder`. Laravel discovers the service provider automatically. Run `php artisan filament:assets` again to publish the stylesheet under its new package name. Stored flow JSON stays the same.
+
 ## From 0.3 to 0.4
 
 Nothing breaks for flows without branches: their JSON is unchanged.
