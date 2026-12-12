@@ -2,7 +2,7 @@
 
 Thank you for helping improve Filament Flow Builder.
 
-This repository is the **source of truth**. You do not need the [Banyan CMS](https://github.com/BanyanCMS/banyan) monorepo to develop, test, or contribute.
+This repository is the **source of truth**. You do not need any other monorepo to develop, test, or contribute.
 
 ## Issues
 

@@ -22,7 +22,7 @@ php artisan filament:assets
 
 ![The builder: Start, four steps (one of them conditional), Finish, and the settings panel of the selected step](docs/images/builder.png)
 
-Standalone Filament plugin — no other Banyan package, no database tables of its own. A flow is plain JSON you store. Extracted from [Banyan CMS](https://github.com/BanyanCMS/banyan) (*Settings → Workflows*). **MIT**.
+Standalone Filament plugin — no other package required, no database tables of its own. A flow is plain JSON you store. **MIT**.
 
 > **Building a real process?** Read the **[usage guide](docs/guide.md)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.
 
@@ -78,7 +78,7 @@ Standalone Filament plugin — no other Banyan package, no database tables of it
 
 ### Where the ideas come from
 
-The plugin was built for Banyan, a CMS for government, public bodies and schools. These organisations need approval before content goes live, and they want the people who own the process to change it without a developer. The design borrows from these tools:
+The plugin is built for government, public bodies and schools. These organisations need approval before content goes live, and they want the people who own the process to change it without a developer. The design borrows from these tools:
 
 - **Drupal Workflows and Content Moderation.** An item moves through states, and the site decides who may move it. Here the steps and rules live in a flow that an administrator edits.
 - **Umbraco workflow add-ons.** Approval groups and a chain of approvers for content. Here the groups are plain keys that your app maps to real users.
@@ -575,7 +575,7 @@ Walk the example flow above with an amount of HKD 25,000. It fires `StepReached`
 FlowBuilderField::make('flow')->definition(PurchaseFlow::class)
 ```
 
-**2. On your own page or Livewire component**, with the `InteractsWithFlowBuilder` trait. Use it when the page has its own saving, checks or header actions around the canvas, as Banyan's *Settings → Workflows* does.
+**2. On your own page or Livewire component**, with the `InteractsWithFlowBuilder` trait. Use it when the page has its own saving, checks or header actions around the canvas, as a *Settings → Workflows* screen does.
 
 ```php
 use SolutionForest\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
@@ -887,7 +887,7 @@ To report a security problem, read [SECURITY.md](SECURITY.md). Please report it 
 
 ## Developing the plugin
 
-This repository is standalone. You do not need the Banyan monorepo.
+This repository is standalone.
 
 ```bash
 git clone https://github.com/solutionforest/filament-flow-builder.git
@@ -906,7 +906,7 @@ Open issues and pull requests against **this** repository. See [CONTRIBUTING.md]
 ## Roadmap
 
 1. **M1: the plugin.** ✅ Data, field, canvas, drag, conditions, validator, runner, events, three languages.
-2. **M2: Banyan runs on it.** ✅ Parallel review, presets, reminders, flow settings, "Test it as…", the host trait. Banyan's *Settings → Workflows* uses the plugin.
+2. **M2: runs in a real CMS.** ✅ Parallel review, presets, reminders, flow settings, "Test it as…", the host trait. A *Settings → Workflows* screen uses the plugin.
 3. **M2.5: richer testing.** ✅ Test mode on the canvas with decisions, explanations, warnings and the host's context.
 4. **M2.6: branches.** ✅ If / else with a path per answer, nested branches, drag between paths, test mode and runner follow the path.
 5. **M3: release.** ✅ Packagist (`solutionforest/filament-flow-builder`). More built-in step types if useful (for example notify-only).

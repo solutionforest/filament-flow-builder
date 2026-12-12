@@ -8,8 +8,7 @@
         "laravel",
         "workflow",
         "approval",
-        "flow builder",
-        "banyan"
+        "flow builder"
     ],
     "homepage": "https://github.com/solutionforest/filament-flow-builder",
     "support": {
