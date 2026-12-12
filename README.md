@@ -72,7 +72,7 @@ Standalone Filament plugin — no other Banyan package, no database tables of it
 | **Test it as…** | Fill in an example item and see which steps it passes, which it skips and where it ends, without saving. |
 | **Runner** | `start()` and `decide()` move an item through a saved flow and fire `StepReached`, `StepSkipped`, `OutcomeChosen`, `FlowReturned` and `FlowFinished`. |
 | **Theming** | It uses the panel's own colours, so it follows your theme and dark mode. |
-| **Languages** | English, Traditional Chinese and Simplified Chinese, publishable. |
+| **Languages** | English, Traditional and Simplified Chinese, Japanese, Korean, Spanish, French, German and Portuguese, publishable. |
 
 ## Inspiration and how it compares
 
@@ -849,12 +849,12 @@ A view in `resources/views/vendor/flow-builder` wins over the package's own. The
 
 Publish only what you change and delete the rest, so that updates to the other views still reach you.
 
-Translations are read as `flow-builder::flow.*`. The files land in `lang/vendor/flow-builder/{locale}/flow.php`. The three languages have the same keys.
+Translations are read as `flow-builder::flow.*`. The files land in `lang/vendor/flow-builder/{locale}/flow.php`. Every language has the same keys.
 
 ## Look and feel, dark mode, languages
 
 - **Colours** come from the panel's palette (`--primary-*`, `--gray-*`, `--success-*`, …), so the builder follows your theme and dark mode with no work. To fine-tune it, override the `--ffb-*` custom properties on `.ffb`. They are defined at the top of `resources/css/flow-builder.css`. Green text uses `--ffb-success-text` to keep 4.5:1 contrast.
-- **Languages:** English, Traditional Chinese (`zh-Hant`) and Simplified Chinese (`zh-Hans`). Publish the translations to change the wording:
+- **Languages:** English, Traditional Chinese (`zh-Hant`, `zh_HK`, `zh_TW`), Simplified Chinese (`zh-Hans`, `zh_CN`), Japanese, Korean, Spanish, French, German and Portuguese. Publish the translations to change the wording:
 
 ```bash
 php artisan vendor:publish --tag=flow-builder-translations
