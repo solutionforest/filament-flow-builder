@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Conditions;
+namespace SolutionForest\FilamentFlowBuilder\Conditions;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * The built-in condition: compare one value the host provides

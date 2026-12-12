@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows\Pages;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows\Pages;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows\ApprovalFlowResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows\ApprovalFlowResource;
 
 class ListApprovalFlows extends ListRecords
 {

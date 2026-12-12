@@ -1,5 +1,5 @@
 providers:
-  - Banyan\FilamentFlowBuilder\FlowBuilderServiceProvider
+  - SolutionForest\FilamentFlowBuilder\FlowBuilderServiceProvider
   - Workbench\App\Providers\WorkbenchPanelProvider
 
 env:

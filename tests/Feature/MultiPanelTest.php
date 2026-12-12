@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\FlowBuilderPlugin;
-use Banyan\FilamentFlowBuilder\FlowBuilderServiceProvider;
-use Banyan\FilamentFlowBuilder\Livewire\FlowBuilder;
-use Banyan\FilamentFlowBuilder\Tests\Support\LeaveFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\LeaveFlowPage;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlowPage;
-use Banyan\FilamentFlowBuilder\Tests\Support\RivalPurchaseFlow;
 use Filament\Facades\Filament;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderServiceProvider;
+use SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\LeaveFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\LeaveFlowPage;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlowPage;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\RivalPurchaseFlow;
 
 covers(FlowBuilderPlugin::class, FlowDefinitionRegistry::class);
 

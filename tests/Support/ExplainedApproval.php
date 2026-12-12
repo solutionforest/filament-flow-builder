@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\ApprovalStep;
-use Banyan\FilamentFlowBuilder\Steps\ExplainsDryRun;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ExplainsDryRun;
 
 /** An approval that says who it would ask in a test run. */
 final class ExplainedApproval extends ApprovalStep implements ExplainsDryRun

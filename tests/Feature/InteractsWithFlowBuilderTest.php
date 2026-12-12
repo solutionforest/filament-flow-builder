@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
-use Banyan\FilamentFlowBuilder\Conditions\ValueCondition;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Livewire\FlowBuilder;
-use Banyan\FilamentFlowBuilder\Tests\Support\CountingFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\HostedFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 use Livewire\Livewire;
+use SolutionForest\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Conditions\ValueCondition;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\CountingFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\HostedFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 
 function flowBuilderHostedStep(string $id): array
 {

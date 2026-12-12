@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\ApprovalStep;
-use Banyan\FilamentFlowBuilder\Steps\ParallelApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ParallelApprovalStep;
 
 /**
  * What a purchase approval flow may contain. The keys here (manager,

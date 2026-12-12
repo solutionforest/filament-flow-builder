@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\DryRun;
+namespace SolutionForest\FilamentFlowBuilder\DryRun;
 
 /** What "Test it as…" found: one plain line per step, and where the item ends up. */
 final readonly class DryRunResult

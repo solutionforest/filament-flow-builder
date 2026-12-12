@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
 /** A purchase flow that counts how often the container builds it. */
 final class CountingFlow extends PurchaseFlow

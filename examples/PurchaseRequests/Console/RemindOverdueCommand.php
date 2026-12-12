@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Console;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Console;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
 use Illuminate\Console\Command;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
 
 /** Schedule it: Schedule::command('purchase-requests:remind')->hourly(); */
 class RemindOverdueCommand extends Command

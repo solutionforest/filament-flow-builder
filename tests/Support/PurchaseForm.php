@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
 
 /** A host form with the builder as one of its fields. */
 final class PurchaseForm extends Component implements HasForms

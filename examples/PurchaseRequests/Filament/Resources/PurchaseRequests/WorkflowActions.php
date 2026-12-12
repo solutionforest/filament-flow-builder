@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\PurchaseRequests;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\PurchaseRequests;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\WorkflowException;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\WorkflowException;
 
 /**
  * The buttons people press. Each one is visible only to whoever may use it

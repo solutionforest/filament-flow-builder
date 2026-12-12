@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Definitions;
+namespace SolutionForest\FilamentFlowBuilder\Definitions;
 
-use Banyan\FilamentFlowBuilder\Conditions\ConditionType;
-use Banyan\FilamentFlowBuilder\Conditions\ValueCondition;
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\DryRun\DryRunResult;
-use Banyan\FilamentFlowBuilder\DryRun\FlowWalker;
-use Banyan\FilamentFlowBuilder\DryRun\Simulation;
-use Banyan\FilamentFlowBuilder\Steps\ApprovalStep;
-use Banyan\FilamentFlowBuilder\Steps\StepType;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use SolutionForest\FilamentFlowBuilder\Conditions\ConditionType;
+use SolutionForest\FilamentFlowBuilder\Conditions\ValueCondition;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\DryRun\DryRunResult;
+use SolutionForest\FilamentFlowBuilder\DryRun\FlowWalker;
+use SolutionForest\FilamentFlowBuilder\DryRun\Simulation;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\StepType;
 
 /**
  * One kind of flow in your app ("Leave request", "Purchase approval"): which

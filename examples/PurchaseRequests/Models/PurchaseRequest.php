@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

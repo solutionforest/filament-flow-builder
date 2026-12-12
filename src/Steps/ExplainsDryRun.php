@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Steps;
+namespace SolutionForest\FilamentFlowBuilder\Steps;
 
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * A step type that can say, in a test run, what the step would do for this item: who is asked,

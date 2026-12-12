@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Runtime\Events;
+namespace SolutionForest\FilamentFlowBuilder\Runtime\Events;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
 
 /** Someone chose an outcome on a step ("Approve", "Request changes"). */
 final readonly class OutcomeChosen

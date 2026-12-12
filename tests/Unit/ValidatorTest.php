@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Data\Condition;
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Validation\FlowValidator;
+use SolutionForest\FilamentFlowBuilder\Data\Condition;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Validation\FlowValidator;
 
 it('says what is wrong with each step, in plain words', function (): void {
     $flow = new Flow([

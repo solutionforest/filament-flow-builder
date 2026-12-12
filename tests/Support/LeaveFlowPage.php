@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Schema;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
 
 /** The staff panel's page: a flow builder field for the leave flow. */
 final class LeaveFlowPage extends Page

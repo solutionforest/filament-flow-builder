@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Workbench\App\Providers;
 
-use Banyan\FilamentFlowBuilder\FlowBuilderPlugin;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
@@ -16,6 +14,8 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 use Workbench\App\Filament\Pages\EditPurchaseFlow;
 
 /** A tiny panel to try the builder in a browser: `composer serve`. */

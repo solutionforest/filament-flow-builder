@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\DryRun;
+namespace SolutionForest\FilamentFlowBuilder\DryRun;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\BranchStep;
-use Banyan\FilamentFlowBuilder\Steps\ExplainsDryRun;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\BranchStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ExplainsDryRun;
 
 /**
  * "Test it as…": walks the flow as it is on screen (saved or not) with the context the tester

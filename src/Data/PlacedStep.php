@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Data;
+namespace SolutionForest\FilamentFlowBuilder\Data;
 
 /**
  * A step in running order (Flow::sequence()), with the branch paths it sits on: it runs only

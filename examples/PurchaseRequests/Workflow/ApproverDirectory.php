@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
 
 /**
  * The bridge to YOUR users: who holds an approver or team key of the

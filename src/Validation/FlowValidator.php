@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Validation;
+namespace SolutionForest\FilamentFlowBuilder\Validation;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * What is wrong with a flow, by step id ("flow" for the flow as a whole),

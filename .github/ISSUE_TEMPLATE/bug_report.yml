@@ -25,7 +25,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: "PHP / Laravel / Filament / banyancms/filament-flow-builder"
+      description: "PHP / Laravel / Filament / solutionforest/filament-flow-builder"
       placeholder: "8.3 / 13.x / 5.x / 0.2.0"
     validations:
       required: true

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder;
+namespace SolutionForest\FilamentFlowBuilder;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Livewire\FlowBuilder;
 use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder;
 
 class FlowBuilderServiceProvider extends ServiceProvider
 {
@@ -36,6 +36,6 @@ class FlowBuilderServiceProvider extends ServiceProvider
 
         FilamentAsset::register([
             Css::make('flow-builder', __DIR__.'/../resources/css/flow-builder.css'),
-        ], 'banyancms/filament-flow-builder');
+        ], 'solutionforest/filament-flow-builder');
     }
 }

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Steps;
+namespace SolutionForest\FilamentFlowBuilder\Steps;
 
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
 use Filament\Forms\Components\Select;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * The built-in parallel review: two or more teams review at the same time,

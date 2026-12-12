@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\RequestHistory;
-use Banyan\FilamentFlowBuilder\Runtime\Events\FlowFinished;
-use Banyan\FilamentFlowBuilder\Runtime\Events\FlowReturned;
-use Banyan\FilamentFlowBuilder\Runtime\Events\OutcomeChosen;
-use Banyan\FilamentFlowBuilder\Runtime\Events\StepReached;
-use Banyan\FilamentFlowBuilder\Runtime\Events\StepSkipped;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Carbon;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\RequestHistory;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\FlowFinished;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\FlowReturned;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\OutcomeChosen;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepReached;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepSkipped;
 
 /**
  * The audit log, from the runner's events: every step reached or skipped,

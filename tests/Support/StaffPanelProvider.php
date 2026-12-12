@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\FlowBuilderPlugin;
 use Filament\Panel;
 use Filament\PanelProvider;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
 
 /** The second panel of the multi-panel tests: the leave flow. */
 final class StaffPanelProvider extends PanelProvider

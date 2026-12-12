@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Runtime\Events;
+namespace SolutionForest\FilamentFlowBuilder\Runtime\Events;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
 
 /**
  * An item arrived at a step. Listen to it to notify the step's approvers,

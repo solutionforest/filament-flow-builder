@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Notifications;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Notifications;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
 
 /** "A purchase request is waiting for you" — sent when a step is reached, and again as a reminder. */
 class StepWaitingForYou extends Notification

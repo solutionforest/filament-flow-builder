@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\PurchaseRequests;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\PurchaseRequests;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\ApprovalFlow;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\RequestHistory;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -18,6 +15,9 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\ApprovalFlow;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\RequestHistory;
 
 /** Purchase requests: staff create and submit them; approvers act on the step that waits for them. */
 class PurchaseRequestResource extends Resource

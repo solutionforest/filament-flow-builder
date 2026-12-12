@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
-use Banyan\FilamentFlowBuilder\Livewire\FlowBuilder;
-use Banyan\FilamentFlowBuilder\Tests\Support\CountingFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseForm;
 use Livewire\Livewire;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
+use SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\CountingFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseForm;
 
 it('puts the builder in a form and saves a valid flow as plain data', function (): void {
     $flow = ['steps' => [['id' => 'm', 'type' => 'approval', 'name' => 'Manager', 'settings' => ['approvers' => ['manager'], 'rule' => 'any', 'count' => 1], 'when' => null]]];

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Forms;
+namespace SolutionForest\FilamentFlowBuilder\Forms;
 
-use Banyan\FilamentFlowBuilder\Data\Arr;
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Validation\FlowValidator;
 use Closure;
 use Filament\Forms\Components\Field;
 use InvalidArgumentException;
+use SolutionForest\FilamentFlowBuilder\Data\Arr;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Validation\FlowValidator;
 
 /**
  * The flow builder as a Filament form field: FlowBuilderField::make('flow')

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Runtime\Events;
+namespace SolutionForest\FilamentFlowBuilder\Runtime\Events;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
 
 /** Every step is done: publish, pay, book — whatever your finish means. */
 final readonly class FlowFinished

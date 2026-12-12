@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Data\Arr;
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Data\Arr;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
 
 it('reads a stored flow tolerantly: drops broken steps, renames duplicate or unsafe ids', function (): void {
     $flow = Flow::fromArray(['steps' => [

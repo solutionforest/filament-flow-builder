@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\DryRun;
+namespace SolutionForest\FilamentFlowBuilder\DryRun;
 
 /** What a test run did at one step. */
 final readonly class StepTrace

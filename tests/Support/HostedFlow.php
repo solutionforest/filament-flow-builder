@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use SolutionForest\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
 
 /** A host page with the canvas next to its own save, as an app's own editor page would. */
 final class HostedFlow extends Component implements HasActions, HasSchemas

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Data;
+namespace SolutionForest\FilamentFlowBuilder\Data;
 
 /**
  * One entry of the "+" menu: a step type with a ready name and settings

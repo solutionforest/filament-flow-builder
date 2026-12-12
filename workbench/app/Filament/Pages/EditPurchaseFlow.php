@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Workbench\App\Filament\Pages;
 
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 
 /** The workbench page: a purchase approval flow, saved to the session. */
 final class EditPurchaseFlow extends Page

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Canvas;
+namespace SolutionForest\FilamentFlowBuilder\Canvas;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\DryRun\Simulation;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\DryRun\Simulation;
 
 /**
  * Turns a flow into what the canvas draws: one card per step, and the Start

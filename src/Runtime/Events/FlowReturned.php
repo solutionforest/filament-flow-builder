@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Runtime\Events;
+namespace SolutionForest\FilamentFlowBuilder\Runtime\Events;
 
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
 
 /** The item went back to whoever started it (e.g. "Request changes"). */
 final readonly class FlowReturned

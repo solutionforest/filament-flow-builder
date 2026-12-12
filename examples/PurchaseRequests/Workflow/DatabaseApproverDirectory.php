@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow;
 
 use Illuminate\Support\Facades\DB;
 

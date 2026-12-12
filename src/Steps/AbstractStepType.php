@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Steps;
+namespace SolutionForest\FilamentFlowBuilder\Steps;
 
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Data\StepPreset;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Data\StepPreset;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * Sensible defaults for a step type: one "Done" outcome, no settings, no

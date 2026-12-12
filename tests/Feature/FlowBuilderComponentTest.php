@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Livewire\FlowBuilder;
 use Livewire\Livewire;
+use SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder;
 
 function flowBuilderTest(array $flow = ['steps' => []], bool $readOnly = false): mixed
 {

@@ -18,4 +18,4 @@ We reply within 2 working days and send a first assessment within 5 working days
 | 0.2.x | Yes |
 | 0.1.x | Yes |
 
-This repository is the source of truth for `banyancms/filament-flow-builder`. Fixes land here and are tagged for Packagist.
+This repository is the source of truth for `solutionforest/filament-flow-builder`. Fixes land here and are tagged for Packagist.

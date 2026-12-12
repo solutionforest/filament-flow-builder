@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Definitions;
+namespace SolutionForest\FilamentFlowBuilder\Definitions;
 
 use InvalidArgumentException;
 

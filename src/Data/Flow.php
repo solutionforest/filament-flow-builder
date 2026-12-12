@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Data;
+namespace SolutionForest\FilamentFlowBuilder\Data;
 
 /**
  * A flow as people design it: an ordered list of steps between a fixed start

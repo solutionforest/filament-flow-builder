@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests\Support;
+namespace SolutionForest\FilamentFlowBuilder\Tests\Support;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\ApprovalStep;
-use Banyan\FilamentFlowBuilder\Steps\BranchStep;
-use Banyan\FilamentFlowBuilder\Steps\ParallelApprovalStep;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\BranchStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ParallelApprovalStep;
 
 /** A purchase request: the kind of flow an app defines in a few lines. */
 class PurchaseFlow extends FlowDefinition

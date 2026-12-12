@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Console\RemindOverdueCommand;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\ApproverDirectory;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\DatabaseApproverDirectory;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\RecordHistory;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Console\RemindOverdueCommand;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\ApproverDirectory;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\DatabaseApproverDirectory;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\RecordHistory;
 
 /** Wires the example into an app: tables, the definition, the user bridge, the audit log, the reminder command. */
 class PurchaseRequestsServiceProvider extends ServiceProvider

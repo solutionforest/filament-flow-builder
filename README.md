@@ -1,6 +1,6 @@
 # Filament Flow Builder
 
-[![Packagist Version](https://img.shields.io/packagist/v/banyancms/filament-flow-builder.svg?label=packagist)](https://packagist.org/packages/banyancms/filament-flow-builder)
+[![Packagist Version](https://img.shields.io/packagist/v/solutionforest/filament-flow-builder.svg?label=packagist)](https://packagist.org/packages/solutionforest/filament-flow-builder)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/php-%5E8.3-777BB4.svg)](https://www.php.net/)
 [![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
@@ -14,7 +14,7 @@
 Card-based **approval and workflow builder for Filament v5**. Define step types and conditions in PHP; let editors design approval chains, review steps and sign-offs in the panel — drag steps, add conditions, set reminders, test a flow, then run it.
 
 ```bash
-composer require banyancms/filament-flow-builder
+composer require solutionforest/filament-flow-builder
 php artisan filament:assets
 ```
 
@@ -135,7 +135,7 @@ All of these solve different problems. This summary comes from each project's pu
 ## Install
 
 ```bash
-composer require banyancms/filament-flow-builder
+composer require solutionforest/filament-flow-builder
 php artisan filament:assets
 ```
 
@@ -158,9 +158,9 @@ This builds a complete example in a fresh Laravel + Filament app: an **Approval 
 
 namespace App\Flows;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\ApprovalStep;
-use Banyan\FilamentFlowBuilder\Steps\ParallelApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ParallelApprovalStep;
 
 class PurchaseFlow extends FlowDefinition
 {
@@ -214,10 +214,10 @@ class PurchaseFlow extends FlowDefinition
 
 namespace App\Flows;
 
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Steps\AbstractStepType;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\AbstractStepType;
 use Filament\Forms\Components\TextInput;
 
 class BudgetCheckStep extends AbstractStepType
@@ -263,7 +263,7 @@ class BudgetCheckStep extends AbstractStepType
 
 ```php
 use App\Flows\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\FlowBuilderPlugin;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
 
 return $panel
     // …
@@ -296,7 +296,7 @@ class ApprovalFlow extends Model
 
 ```php
 use App\Flows\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
 use Filament\Forms\Components\TextInput;
 
 public static function form(Schema $schema): Schema
@@ -377,7 +377,7 @@ class PurchaseFlow extends FlowDefinition
 Register each definition once, through the plugin (`FlowBuilderPlugin::make()->definitions([...])`), or directly on the registry. `FlowBuilderField::make()->definition(PurchaseFlow::class)` does not register anything. If the class is not registered, it throws an `InvalidArgumentException` that says how to register it. The builder looks the definition up again on every Livewire request, so it must be registered before any page loads.
 
 ```php
-app(\Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry::class)->register(PurchaseFlow::class);
+app(\SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry::class)->register(PurchaseFlow::class);
 ```
 
 What a definition can say:
@@ -471,8 +471,8 @@ public function presets(FlowDefinition $definition): array
 Your own condition implements `ConditionType`:
 
 ```php
-use Banyan\FilamentFlowBuilder\Conditions\ConditionType;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Conditions\ConditionType;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 use Filament\Forms\Components\Select;
 
 class DepartmentIs implements ConditionType
@@ -519,9 +519,9 @@ List it in your definition's `conditionTypeClasses()`.
 The builder edits flows. `FlowRunner` runs them. It is stateless: you keep where an item is (a `Position`) and pass it back on the next decision. It works the same from a controller, a job or a command, with or without the panel.
 
 ```php
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Runtime\FlowRunner;
-use Banyan\FilamentFlowBuilder\Runtime\Position;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Runtime\FlowRunner;
+use SolutionForest\FilamentFlowBuilder\Runtime\Position;
 
 $runner = app(FlowRunner::class);
 $definition = new PurchaseFlow;
@@ -555,7 +555,7 @@ Listen to these for notifications, tasks, audit and side effects. Each carries t
 | `Runtime\Events\FlowFinished` | Every step is done | |
 
 ```php
-use Banyan\FilamentFlowBuilder\Runtime\Events\StepReached;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepReached;
 
 Event::listen(function (StepReached $event): void {
     $approvers = $event->step->settings['approvers'] ?? [];
@@ -578,7 +578,7 @@ FlowBuilderField::make('flow')->definition(PurchaseFlow::class)
 **2. On your own page or Livewire component**, with the `InteractsWithFlowBuilder` trait. Use it when the page has its own saving, checks or header actions around the canvas, as Banyan's *Settings → Workflows* does.
 
 ```php
-use Banyan\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
 use Filament\Pages\Page;
 
 class EditPurchaseFlow extends Page
@@ -630,7 +630,7 @@ The trait adds these public members to your page. They all contain `flow`, so th
 | `selectFlowNode()`, `insertFlowStep()`, `removeFlowStep()`, `moveFlowStep()`, `moveFlowStepUp()`, `moveFlowStepDown()` | What the canvas calls. |
 | `flowStepForm()`, `flowSettingsForm()`, `flowDryRunAction()` | The panel schemas and the "Test it as…" action. |
 
-A page that needs a definition built with context (the current tenant, a record id) can override `flowDefinition()` and return its own instance. The stand-alone Livewire component `Banyan\FilamentFlowBuilder\Livewire\FlowBuilder` (`<livewire:flow-builder definition="purchase" wire:model="flow" />`) uses the same trait.
+A page that needs a definition built with context (the current tenant, a record id) can override `flowDefinition()` and return its own instance. The stand-alone Livewire component `SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder` (`<livewire:flow-builder definition="purchase" wire:model="flow" />`) uses the same trait.
 
 ---
 
@@ -747,8 +747,8 @@ Snapshot the flow on the item when it starts (the example does this in `purchase
 The queries below use the example's tables (see `examples/PurchaseRequests/database/migrations`). Change the names to match yours.
 
 ```php
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\PurchaseRequest;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseRequestWorkflow;
 
 $workflow = app(PurchaseRequestWorkflow::class);
 
@@ -909,7 +909,7 @@ Open issues and pull requests against **this** repository. See [CONTRIBUTING.md]
 2. **M2: Banyan runs on it.** ✅ Parallel review, presets, reminders, flow settings, "Test it as…", the host trait. Banyan's *Settings → Workflows* uses the plugin.
 3. **M2.5: richer testing.** ✅ Test mode on the canvas with decisions, explanations, warnings and the host's context.
 4. **M2.6: branches.** ✅ If / else with a path per answer, nested branches, drag between paths, test mode and runner follow the path.
-5. **M3: release.** ✅ Packagist (`banyancms/filament-flow-builder`). More built-in step types if useful (for example notify-only).
+5. **M3: release.** ✅ Packagist (`solutionforest/filament-flow-builder`). More built-in step types if useful (for example notify-only).
 
 ## Licence
 

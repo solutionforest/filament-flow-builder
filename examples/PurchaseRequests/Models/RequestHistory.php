@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
 
 /**
  * One line of a request's audit log.

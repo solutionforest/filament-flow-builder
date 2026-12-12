@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Conditions;
+namespace SolutionForest\FilamentFlowBuilder\Conditions;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * A kind of "only when …" a step can carry ("Amount is over …", "Language

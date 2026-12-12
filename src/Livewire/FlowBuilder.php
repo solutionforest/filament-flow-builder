@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Livewire;
+namespace SolutionForest\FilamentFlowBuilder\Livewire;
 
-use Banyan\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
-use Banyan\FilamentFlowBuilder\Data\Flow;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
@@ -14,6 +12,8 @@ use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Modelable;
 use Livewire\Component;
+use SolutionForest\FilamentFlowBuilder\Concerns\InteractsWithFlowBuilder;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
 
 /**
  * The flow builder canvas as a stand-alone component: a column of cards

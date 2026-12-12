@@ -1,5 +1,5 @@
 {
-    "name": "banyancms/filament-flow-builder",
+    "name": "solutionforest/filament-flow-builder",
     "description": "A flexible, card-based workflow builder for any Filament v5 panel: define step types and conditions in code, let people design their own flows.",
     "type": "library",
     "license": "MIT",
@@ -34,24 +34,24 @@
     },
     "autoload": {
         "psr-4": {
-            "Banyan\\FilamentFlowBuilder\\": "src/"
+            "SolutionForest\\FilamentFlowBuilder\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Banyan\\FilamentFlowBuilder\\Tests\\": "tests/",
+            "SolutionForest\\FilamentFlowBuilder\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
-            "Banyan\\FilamentFlowBuilder\\Examples\\": "examples/"
+            "SolutionForest\\FilamentFlowBuilder\\Examples\\": "examples/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Banyan\\FilamentFlowBuilder\\FlowBuilderServiceProvider"
+                "SolutionForest\\FilamentFlowBuilder\\FlowBuilderServiceProvider"
             ]
         },
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     },
     "scripts": {

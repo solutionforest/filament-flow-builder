@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows;
+namespace SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Filament\Resources\ApprovalFlows;
 
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Models\ApprovalFlow;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Forms\FlowBuilderField;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Models\ApprovalFlow;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\Workflow\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
 
 /** Where administrators design approval flows. */
 class ApprovalFlowResource extends Resource

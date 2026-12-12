@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\DryRun;
+namespace SolutionForest\FilamentFlowBuilder\DryRun;
 
 /** A test run of a flow: what happened at each step, and how it ended. */
 final readonly class Simulation

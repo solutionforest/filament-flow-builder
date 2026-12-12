@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder;
+namespace SolutionForest\FilamentFlowBuilder;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
 
 /**
  * ->plugin(FlowBuilderPlugin::make()->definitions([LeaveRequestFlow::class]))

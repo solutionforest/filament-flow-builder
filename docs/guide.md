@@ -65,7 +65,7 @@ flowchart LR
 **Try it in your app.** Map the namespace in `composer.json`:
 
 ```json
-"autoload": { "psr-4": { "Banyan\\FilamentFlowBuilder\\Examples\\": "vendor/banyancms/filament-flow-builder/examples/" } }
+"autoload": { "psr-4": { "SolutionForest\\FilamentFlowBuilder\\Examples\\": "vendor/solutionforest/filament-flow-builder/examples/" } }
 ```
 
 `examples/` is left out of Composer downloads, so copy it from the repository. Then:

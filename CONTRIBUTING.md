@@ -37,4 +37,4 @@ Opens the Testbench panel at `http://127.0.0.1:8090/admin/purchase-flow`.
 
 ## Releases
 
-Maintainers tag this repository (for example `v0.4.4`) and publish a GitHub release. Packagist picks up `banyancms/filament-flow-builder` from here. Solution Forest maintains this plugin here; downstream projects consume the published package.
+Maintainers tag this repository (for example `v0.5.0`) and publish a GitHub release. Packagist picks up `solutionforest/filament-flow-builder` from here. Solution Forest maintains this plugin here; downstream projects consume the published package.

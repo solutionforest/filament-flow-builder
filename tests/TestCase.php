@@ -2,15 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Tests;
+namespace SolutionForest\FilamentFlowBuilder\Tests;
 
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
-use Banyan\FilamentFlowBuilder\Examples\PurchaseRequests\PurchaseRequestsServiceProvider;
-use Banyan\FilamentFlowBuilder\FlowBuilderServiceProvider;
-use Banyan\FilamentFlowBuilder\Tests\Support\AdminPanelProvider;
-use Banyan\FilamentFlowBuilder\Tests\Support\ContextFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
-use Banyan\FilamentFlowBuilder\Tests\Support\StaffPanelProvider;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
 use Filament\Actions\ActionsServiceProvider;
@@ -24,6 +17,13 @@ use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\Examples\PurchaseRequests\PurchaseRequestsServiceProvider;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderServiceProvider;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\AdminPanelProvider;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\ContextFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\StaffPanelProvider;
 
 abstract class TestCase extends Orchestra
 {

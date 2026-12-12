@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use Banyan\FilamentFlowBuilder\Data\Condition;
-use Banyan\FilamentFlowBuilder\Data\Flow;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Runtime\Events\FlowFinished;
-use Banyan\FilamentFlowBuilder\Runtime\Events\FlowReturned;
-use Banyan\FilamentFlowBuilder\Runtime\Events\OutcomeChosen;
-use Banyan\FilamentFlowBuilder\Runtime\Events\StepReached;
-use Banyan\FilamentFlowBuilder\Runtime\Events\StepSkipped;
-use Banyan\FilamentFlowBuilder\Runtime\FlowRunner;
-use Banyan\FilamentFlowBuilder\Runtime\Position;
-use Banyan\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 use Illuminate\Support\Facades\Event;
+use SolutionForest\FilamentFlowBuilder\Data\Condition;
+use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\FlowFinished;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\FlowReturned;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\OutcomeChosen;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepReached;
+use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepSkipped;
+use SolutionForest\FilamentFlowBuilder\Runtime\FlowRunner;
+use SolutionForest\FilamentFlowBuilder\Runtime\Position;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
 
 function flowBuilderPurchaseFlow(): Flow
 {

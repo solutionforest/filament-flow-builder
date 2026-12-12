@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Steps;
+namespace SolutionForest\FilamentFlowBuilder\Steps;
 
-use Banyan\FilamentFlowBuilder\Data\Outcome;
-use Banyan\FilamentFlowBuilder\Data\Step;
-use Banyan\FilamentFlowBuilder\Definitions\FlowDefinition;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 
 /**
  * The built-in approval: chosen approvers, and how many of them must agree.

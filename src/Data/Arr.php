@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Banyan\FilamentFlowBuilder\Data;
+namespace SolutionForest\FilamentFlowBuilder\Data;
 
 /** @internal */
 final class Arr
