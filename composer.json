@@ -11,12 +11,12 @@
         "flow builder",
         "banyan"
     ],
-    "homepage": "https://github.com/BanyanCMS/filament-flow-builder",
+    "homepage": "https://github.com/solutionforest/filament-flow-builder",
     "support": {
-        "issues": "https://github.com/BanyanCMS/filament-flow-builder/issues",
-        "source": "https://github.com/BanyanCMS/filament-flow-builder",
-        "docs": "https://github.com/BanyanCMS/filament-flow-builder/blob/main/docs/guide.md",
-        "security": "https://github.com/BanyanCMS/filament-flow-builder/security/advisories/new"
+        "issues": "https://github.com/solutionforest/filament-flow-builder/issues",
+        "source": "https://github.com/solutionforest/filament-flow-builder",
+        "docs": "https://github.com/solutionforest/filament-flow-builder/blob/main/docs/guide.md",
+        "security": "https://github.com/solutionforest/filament-flow-builder/security/advisories/new"
     },
     "require": {
         "php": "^8.3",

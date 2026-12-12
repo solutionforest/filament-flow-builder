@@ -6,7 +6,7 @@ This repository is the **source of truth**. You do not need the [Banyan CMS](htt
 
 ## Issues
 
-- Open bugs and feature requests in [Issues](https://github.com/BanyanCMS/filament-flow-builder/issues).
+- Open bugs and feature requests in [Issues](https://github.com/solutionforest/filament-flow-builder/issues).
 - Include PHP, Laravel, Filament and package versions, and a minimal reproduction when you can.
 - Security reports go through [SECURITY.md](SECURITY.md), not public issues.
 
@@ -23,7 +23,7 @@ This repository is the **source of truth**. You do not need the [Banyan CMS](htt
    ```
 
 3. Keep the change focused. Update docs or the purchase-request example when behaviour changes.
-4. Open a pull request against `BanyanCMS/filament-flow-builder` (`main`).
+4. Open a pull request against `solutionforest/filament-flow-builder` (`main`).
 
 CI runs Pest, Pint (dirty check) and PHPStan on every pull request.
 
@@ -37,4 +37,4 @@ Opens the Testbench panel at `http://127.0.0.1:8090/admin/purchase-flow`.
 
 ## Releases
 
-Maintainers tag this repository (for example `v0.2.1`) and publish a GitHub release. Packagist picks up `banyancms/filament-flow-builder` from here. Banyan consumes the published package; it does not own development of this plugin.
+Maintainers tag this repository (for example `v0.4.4`) and publish a GitHub release. Packagist picks up `banyancms/filament-flow-builder` from here. Solution Forest maintains this plugin here; downstream projects consume the published package.

@@ -5,7 +5,7 @@
 [![PHP](https://img.shields.io/badge/php-%5E8.3-777BB4.svg)](https://www.php.net/)
 [![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen.svg)](phpstan.neon)
-[![CI](https://github.com/BanyanCMS/filament-flow-builder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BanyanCMS/filament-flow-builder/actions/workflows/ci.yml)
+[![CI](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml)
 
 <p align="center">
   <img src="docs/images/social-cover.jpg" alt="Filament Flow Builder — card-based approval flows for Filament v5" width="100%">
@@ -26,7 +26,7 @@ Standalone Filament plugin — no other Banyan package, no database tables of it
 
 > **Building a real process?** Read the **[usage guide](docs/guide.md)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.
 
-> **Contributing:** this repository is the source of truth. Open [issues](https://github.com/BanyanCMS/filament-flow-builder/issues) and [pull requests](https://github.com/BanyanCMS/filament-flow-builder/pulls) here — see [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Contributing:** this repository is the source of truth. Open [issues](https://github.com/solutionforest/filament-flow-builder/issues) and [pull requests](https://github.com/solutionforest/filament-flow-builder/pulls) here — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Social / SEO image:** [`docs/images/social-cover.jpg`](docs/images/social-cover.jpg) (1280×720). Set it as the GitHub **Social preview** under *Settings → General → Social preview* so repo links show this cover on X, LinkedIn, Slack and Discord.
 
@@ -890,7 +890,7 @@ To report a security problem, read [SECURITY.md](SECURITY.md). Please report it 
 This repository is standalone. You do not need the Banyan monorepo.
 
 ```bash
-git clone https://github.com/BanyanCMS/filament-flow-builder.git
+git clone https://github.com/solutionforest/filament-flow-builder.git
 cd filament-flow-builder
 composer install
 composer serve      # http://127.0.0.1:8090/admin/purchase-flow, the workbench panel

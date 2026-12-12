@@ -4,7 +4,7 @@
 
 If you find a security problem in this package, please tell us privately. Do not open a public issue or pull request with the details.
 
-- Use **Security → Report a vulnerability** on [this repository](https://github.com/BanyanCMS/filament-flow-builder/security/advisories/new), or
+- Use **Security → Report a vulnerability** on [this repository](https://github.com/solutionforest/filament-flow-builder/security/advisories/new), or
 - email <info@solutionforest.net>.
 
 Please include the package version, what you found and how to reproduce it.
