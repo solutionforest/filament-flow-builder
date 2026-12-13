@@ -360,7 +360,9 @@ A test run on the canvas itself, stepped through like a debugger. **Test it as�
 
 Choosing a card to change it, or **Stop testing**, ends the test. In code: `$definition->play($flow, $input, ['step-id' => new Decision('outcome-key', Decision::RECORD)])` returns a `DryRun\Simulation` that pauses at missing decisions (`Simulation::WAITING`); `simulate($flow, $input, ['step-id' => 'outcome-key'])` still takes the first way forward and never pauses; `dryRun()` still returns the text version.
 
-![Test it as…](docs/images/test-it-as.png)
+![Test it as…: paused at a decision, with the run log](docs/images/test-it-as.png)
+
+<img src="docs/images/test-run-phone.png" alt="The run log in the phone bottom sheet" width="320">
 
 ### Dark mode
 
