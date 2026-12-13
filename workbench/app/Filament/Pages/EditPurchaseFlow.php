@@ -11,7 +11,7 @@ use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
-use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\RecordedPurchaseFlow;
 
 /** The workbench page: a purchase approval flow, saved to the session. */
 final class EditPurchaseFlow extends Page
@@ -27,13 +27,24 @@ final class EditPurchaseFlow extends Page
 
     public function mount(): void
     {
-        $this->form->fill(['flow' => session('purchase-flow', ['steps' => []])]);
+        $this->form->fill(['flow' => session('purchase-flow', self::example())]);
+    }
+
+    /** @return array<string, mixed> manager → director (over 10,000) → IT budget, as in the README */
+    private static function example(): array
+    {
+        return ['steps' => [
+            ['id' => 'manager', 'type' => 'approval', 'name' => 'Line manager', 'settings' => ['approvers' => ['manager'], 'rule' => 'any']],
+            ['id' => 'director', 'type' => 'approval', 'name' => 'Director', 'settings' => ['approvers' => ['director'], 'rule' => 'any'],
+                'when' => ['type' => 'value', 'settings' => ['field' => 'amount', 'operator' => 'greater_than', 'value' => '10000']]],
+            ['id' => 'it', 'type' => 'budget-check', 'name' => 'IT budget', 'settings' => ['budget_code' => 'IT-01']],
+        ]];
     }
 
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
-            FlowBuilderField::make('flow')->hiddenLabel()->definition(PurchaseFlow::class),
+            FlowBuilderField::make('flow')->hiddenLabel()->definition(RecordedPurchaseFlow::class),
         ]);
     }
 

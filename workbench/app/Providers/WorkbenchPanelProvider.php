@@ -16,6 +16,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
 use SolutionForest\FilamentFlowBuilder\Tests\Support\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Tests\Support\RecordedPurchaseFlow;
 use Workbench\App\Filament\Pages\EditPurchaseFlow;
 
 /** A tiny panel to try the builder in a browser: `composer serve`. */
@@ -28,7 +29,7 @@ final class WorkbenchPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->pages([EditPurchaseFlow::class])
-            ->plugin(FlowBuilderPlugin::make()->definitions([PurchaseFlow::class]))
+            ->plugin(FlowBuilderPlugin::make()->definitions([PurchaseFlow::class, RecordedPurchaseFlow::class]))
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
