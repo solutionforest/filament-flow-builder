@@ -81,6 +81,8 @@ it('steps one card at a time, highlights the current card and pauses for a decis
         ->assertSet('flowTestCursor', 1)
         ->assertSeeHtml('data-current="true"')
         ->assertSeeHtml('data-testid="flow-test-decide"')
+        // The folded phone sheet shows the prompt; it must not unfold over the paused card.
+        ->assertDontSeeHtml('x-init="sheet = true"')
         ->assertSee('Waiting for a decision at Manager')
         ->assertSeeHtml('disabled="disabled" type="button" wire:loading.attr="aria-disabled" wire:loading.class="fi-disabled" wire:loading.class.delay.default="fi-loading" wire:target="flowTestNext"')
         // Next and Run all do nothing while the run waits.
