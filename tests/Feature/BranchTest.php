@@ -156,6 +156,7 @@ it('lights up the path taken while testing', function (): void {
     Livewire::test(FlowBuilder::class, ['definition' => 'purchase', 'flow' => branchFlow()])
         ->call('startFlowTest')
         ->set('flowTestInput.amount', '500')
+        ->call('flowTestNext')
         ->assertSeeHtml('ffb__path ffb__path--yes is-not-taken')
         ->assertSeeHtml('ffb__path ffb__path--no is-taken');
 });

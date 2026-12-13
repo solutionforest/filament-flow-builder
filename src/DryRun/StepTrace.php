@@ -22,9 +22,16 @@ final readonly class StepTrace
     /** The step has no outcome that moves on: the item would wait here. */
     public const string STUCK = 'stuck';
 
+    /** A test run that pauses at decisions (FlowDefinition::play()) stopped here: the step needs a decision. */
+    public const string WAITING = 'waiting';
+
     /**
      * @param  list<string>  $notes  what the step would do (ExplainsDryRun)
      * @param  string|null  $path  for a branch: the path it took ("yes" or "no")
+     * @param  string|null  $outcomeKey  the key of the outcome taken
+     * @param  string|null  $source  where the decision came from (a Decision constant)
+     * @param  list<string>  $effects  what the step does to the item (FlowDefinition::effects())
+     * @param  array<string, string>  $input  what the step reads, label => value (FlowDefinition::stepInput())
      */
     public function __construct(
         public string $state,
@@ -32,5 +39,15 @@ final readonly class StepTrace
         public ?string $why = null,
         public array $notes = [],
         public ?string $path = null,
+        public ?string $outcomeKey = null,
+        public ?string $source = null,
+        public array $effects = [],
+        public array $input = [],
     ) {}
+
+    /** Whether a test run went to this step (passed, stopped, skipped, waited or got stuck there). */
+    public function visited(): bool
+    {
+        return $this->state !== self::NOT_REACHED;
+    }
 }

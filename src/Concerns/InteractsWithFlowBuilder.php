@@ -21,7 +21,9 @@ use SolutionForest\FilamentFlowBuilder\Data\Step;
 use SolutionForest\FilamentFlowBuilder\Data\StepPreset;
 use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
 use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinitionRegistry;
+use SolutionForest\FilamentFlowBuilder\DryRun\Decision;
 use SolutionForest\FilamentFlowBuilder\DryRun\Simulation;
+use SolutionForest\FilamentFlowBuilder\DryRun\StepTrace;
 use SolutionForest\FilamentFlowBuilder\Steps\BranchStep;
 use SolutionForest\FilamentFlowBuilder\Validation\FlowValidator;
 
@@ -71,6 +73,24 @@ trait InteractsWithFlowBuilder
     /** @var array<string, mixed> step id => outcome key the tester picked */
     public array $flowTestChoices = [];
 
+    /** @var array<string, mixed> step id => outcome key recorded for the loaded item (FlowDefinition::replay()) */
+    public array $flowTestRecorded = [];
+
+    /** @var list<string> steps whose earlier decision the tester changed */
+    public array $flowTestOverridden = [];
+
+    /** @var array{key: string, label: string, details: array<string, string>, read_only: bool, note: string|null}|null the loaded item */
+    public ?array $flowTestRecord = null;
+
+    /** @var array<string, mixed> the "Load from…" picker */
+    public array $flowTestSource = [];
+
+    /** How many of the run's steps the tester has stepped through. */
+    public int $flowTestCursor = 0;
+
+    /** The step whose log row the tester picked; its card is highlighted. */
+    public ?string $flowTestFocus = null;
+
     /** Not Livewire state: only public properties are sent to the browser. */
     protected ?FlowDefinition $resolvedFlowDefinition = null;
 
@@ -111,13 +131,20 @@ trait InteractsWithFlowBuilder
      *
      * @internal
      *
-     * @return array{cards: list<array<string, mixed>>, start: array{selectable: bool, chips: list<string>, problems: list<string>}, flowDefinition: FlowDefinition}
+     * @return array{cards: list<array<string, mixed>>, start: array{selectable: bool, chips: list<string>, problems: list<string>}, flowDefinition: FlowDefinition, player: array<string, mixed>|null, log: list<array<string, mixed>>}
      */
     public function flowCanvas(): array
     {
-        $canvas = $this->canvasBuilder();
+        $player = $this->flowTesting ? $this->flowTestPlayer() : null;
+        $canvas = $this->canvasBuilder($player);
 
-        return ['cards' => $canvas->cards(), 'start' => $canvas->start(), 'flowDefinition' => $this->flowDefinition()];
+        return [
+            'cards' => $canvas->cards(),
+            'start' => $canvas->start(),
+            'flowDefinition' => $this->flowDefinition(),
+            'player' => $player,
+            'log' => $player === null ? [] : $this->flowTestLog($player),
+        ];
     }
 
     public function selectFlowNode(?string $id): void
@@ -370,7 +397,7 @@ trait InteractsWithFlowBuilder
      */
     public function flowCards(): array
     {
-        return $this->canvasBuilder()->cards();
+        return $this->canvasBuilder($this->flowTesting ? $this->flowTestPlayer() : null)->cards();
     }
 
     /**
@@ -382,10 +409,11 @@ trait InteractsWithFlowBuilder
      */
     public function flowStartCard(): array
     {
-        return $this->canvasBuilder()->start();
+        return $this->canvasBuilder($this->flowTesting ? $this->flowTestPlayer() : null)->start();
     }
 
-    private function canvasBuilder(): CanvasBuilder
+    /** @param array{shown: Simulation, current: string|null}|null $player */
+    private function canvasBuilder(?array $player = null): CanvasBuilder
     {
         $flow = $this->currentFlow();
         $definition = $this->flowDefinition();
@@ -396,7 +424,8 @@ trait InteractsWithFlowBuilder
             app(FlowValidator::class)->problems($flow, $definition),
             $this->flowProblems,
             $definition->warnings($flow),
-            $this->flowTesting ? $this->flowSimulation() : null,
+            $player['shown'] ?? null,
+            $player === null ? null : ($this->flowTestFocus ?? $player['current']),
         );
     }
 
@@ -438,7 +467,7 @@ trait InteractsWithFlowBuilder
         $this->getSchema('flowSettingsForm')?->fill($this->currentFlow()->settings);
     }
 
-    /** Show the test run on the canvas: every card says what would happen to the test item. */
+    /** Starts a test run on the canvas: the tester enters starting values, then steps through. */
     public function startFlowTest(): void
     {
         if (! $this->flowHasDryRun()) {
@@ -446,9 +475,11 @@ trait InteractsWithFlowBuilder
         }
         $this->flowTesting = true;
         $this->flowSelected = null;
-        $this->forgetSchemas('flowTestForm', 'flowTestChoicesForm');
+        $this->flowTestCursor = 0;
+        $this->flowTestFocus = null;
+        $this->forgetSchemas('flowTestForm', 'flowTestSourceForm');
         $this->getSchema('flowTestForm')?->fill($this->flowTestInput);
-        $this->getSchema('flowTestChoicesForm')?->fill($this->flowTestChoices);
+        $this->getSchema('flowTestSourceForm')?->fill($this->flowTestSource);
     }
 
     public function stopFlowTest(): void
@@ -456,20 +487,228 @@ trait InteractsWithFlowBuilder
         $this->flowTesting = false;
     }
 
-    /** The test run of the flow as it is on screen, with the tester's input and choices. */
-    public function flowSimulation(): Simulation
+    /** Runs the next step: its card lights up as running, then shows what happened. */
+    public function flowTestNext(): void
     {
-        $choices = [];
+        $player = $this->flowTestPlayer();
+        if ($player['waiting'] === null) {
+            $this->flowTestCursor = min($player['revealed'] + 1, count($player['visited']));
+        }
+        $this->flowTestFocusOn($this->flowTestPlayer()['current']);
+    }
+
+    /** Runs on until the flow ends or a step needs a decision. */
+    public function flowTestRunAll(): void
+    {
+        $this->flowTestCursor = count($this->flowTestPlayer()['visited']);
+        $this->flowTestFocusOn($this->flowTestPlayer()['current']);
+    }
+
+    /** Back to the start: the tester's decisions go, the starting values and the loaded item stay. */
+    public function flowTestReset(): void
+    {
+        $this->flowTestCursor = 0;
+        $this->flowTestChoices = [];
+        $this->flowTestOverridden = [];
+        $this->flowTestFocus = null;
+    }
+
+    /**
+     * Decides a step: where the run waits for one, or over an earlier decision (recorded or the
+     * tester's). An override drops the tester's decisions after the step and runs the steps after
+     * it again, up to the end or the next decision.
+     */
+    public function flowTestDecide(string $stepId, string $outcome): void
+    {
+        $definition = $this->flowDefinition();
+        $step = $this->currentFlow()->find($stepId);
+        $keys = [];
+        foreach ($step === null ? [] : ($definition->stepType($step->type)?->outcomes($step, $definition) ?? []) as $candidate) {
+            $keys[] = $candidate->key;
+        }
+        $player = $this->flowTestPlayer();
+        $index = array_search($stepId, $player['visited'], true);
+        if (! in_array($outcome, $keys, true) || $index === false || $index >= $player['revealed']) {
+            return;
+        }
+        $trace = $player['simulation']->trace($stepId);
+        if ($trace?->state === StepTrace::WAITING) {
+            $this->flowTestChoices[$stepId] = $outcome;
+            $this->flowTestFocusOn($stepId);
+
+            return;
+        }
+        if ($trace?->outcomeKey === $outcome || ($trace?->source === Decision::RECORD && ($this->flowTestRecord['read_only'] ?? false))) {
+            return;
+        }
+
+        $later = array_slice($player['visited'], $index + 1);
+        $this->flowTestChoices = array_diff_key($this->flowTestChoices, array_flip($later));
+        $this->flowTestChoices[$stepId] = $outcome;
+        $this->flowTestOverridden = array_values(array_unique([...array_diff($this->flowTestOverridden, $later), $stepId]));
+        // The steps after it run again, on to the end or the next decision.
+        $this->flowTestCursor = count($this->flowTestPlayer()['visited']);
+        $this->flowTestFocusOn($stepId);
+    }
+
+    /** A log row was picked: highlight its card. */
+    public function flowTestFocusStep(string $stepId): void
+    {
+        if ($this->currentFlow()->find($stepId) !== null) {
+            $this->flowTestFocusOn($stepId);
+        }
+    }
+
+    private function flowTestFocusOn(?string $stepId): void
+    {
+        $this->flowTestFocus = $stepId;
+        if ($stepId !== null) {
+            $this->dispatch('flow-test-focus', id: $stepId);
+        }
+    }
+
+    /** The "Load from…" picker changed: load that item, or go back to sample values. */
+    public function updatedFlowTestSource(): void
+    {
+        $key = $this->flowTestSource['record'] ?? null;
+        if (! is_scalar($key) || (string) $key === '') {
+            $this->flowTestUnload();
+
+            return;
+        }
+        $definition = $this->flowDefinition();
+        $record = $definition->dryRunLoadLabel() === null ? null : $definition->dryRunLoad((string) $key);
+        if ($record === null) {
+            $this->flowTestSource = [];
+            Notification::make()->danger()->title(__('flow-builder::flow.test.load_failed'))->send();
+
+            return;
+        }
+        $this->flowTestRecord = $record->toSummary();
+        $this->flowTestRecorded = $definition->replay($this->currentFlow(), $record);
+        $this->flowTestInput = $record->input;
+        $this->forgetSchemas('flowTestForm');
+        $this->getSchema('flowTestForm')?->fill($this->flowTestInput);
+        $this->flowTestReset();
+    }
+
+    /** Back to sample values: the loaded item and its recorded decisions go. */
+    public function flowTestUnload(): void
+    {
+        $this->flowTestRecord = null;
+        $this->flowTestRecorded = [];
+        $this->flowTestSource = [];
+        $this->forgetSchemas('flowTestForm', 'flowTestSourceForm');
+        $this->flowTestReset();
+    }
+
+    /**
+     * The decisions the run knows: the loaded item's, then the tester's on top.
+     *
+     * @return array<string, Decision>
+     */
+    public function flowTestDecisions(): array
+    {
+        $decisions = [];
+        foreach ($this->flowTestRecorded as $step => $outcome) {
+            if (is_string($outcome)) {
+                $decisions[(string) $step] = new Decision($outcome, Decision::RECORD);
+            }
+        }
         foreach ($this->flowTestChoices as $step => $outcome) {
             if (is_string($outcome)) {
-                $choices[(string) $step] = $outcome;
+                $decisions[(string) $step] = new Decision($outcome, in_array((string) $step, $this->flowTestOverridden, true) ? Decision::OVERRIDDEN : Decision::TESTER);
             }
         }
 
-        return $this->flowDefinition()->simulate($this->currentFlow(), Arr::stringKeyed($this->flowTestInput), $choices);
+        return $decisions;
     }
 
-    /** What the tester knows about the item: the definition's test fields, live. */
+    /** The test run of the flow as it is on screen, with the starting values and the decisions so far. */
+    public function flowSimulation(): Simulation
+    {
+        return $this->flowDefinition()->play($this->currentFlow(), Arr::stringKeyed($this->flowTestInput), $this->flowTestDecisions());
+    }
+
+    /**
+     * Where the tester is in the run: the steps it goes to, how many have run, the current one,
+     * whether it waits for a decision, and the run as the canvas shows it (only what has run).
+     *
+     * @return array{simulation: Simulation, shown: Simulation, visited: list<string>, revealed: int, current: string|null, waiting: string|null, done: bool}
+     */
+    public function flowTestPlayer(): array
+    {
+        $simulation = $this->flowSimulation();
+        $visited = $simulation->visited();
+        $revealed = max(0, min($this->flowTestCursor, count($visited)));
+        $current = $visited[$revealed - 1] ?? null;
+        $done = $revealed === count($visited) && $simulation->end !== Simulation::WAITING;
+        $shown = [];
+        foreach ($simulation->steps as $id => $trace) {
+            $index = array_search((string) $id, $visited, true);
+            if (($index !== false && $index < $revealed) || ($done && $index === false)) {
+                $shown[(string) $id] = $trace;
+            }
+        }
+
+        return [
+            'simulation' => $simulation,
+            'shown' => new Simulation($shown, $simulation->end, $simulation->outcome, $simulation->endStepId),
+            'visited' => $visited,
+            'revealed' => $revealed,
+            'current' => $current,
+            'waiting' => $current !== null && $simulation->trace($current)?->state === StepTrace::WAITING ? $current : null,
+            'done' => $done,
+        ];
+    }
+
+    /**
+     * The run log: one row per step run so far, in order.
+     *
+     * @param  array{simulation: Simulation, visited: list<string>, revealed: int}  $player
+     * @return list<array{id: string, number: int, name: string, state: string, outcome: string|null, source: string|null, why: string|null, input: array<string, string>, effects: list<string>, options: array<string, string>, locked: bool}>
+     */
+    public function flowTestLog(array $player): array
+    {
+        $definition = $this->flowDefinition();
+        $flow = $this->currentFlow();
+        $numbers = [];
+        foreach ($flow->all() as $index => $step) {
+            $numbers[$step->id] = $index + 1;
+        }
+        $readOnly = (bool) ($this->flowTestRecord['read_only'] ?? false);
+        $rows = [];
+        foreach (array_slice($player['visited'], 0, $player['revealed']) as $id) {
+            $step = $flow->find($id);
+            $trace = $player['simulation']->trace($id);
+            if ($step === null || $trace === null) {
+                continue;
+            }
+            $options = [];
+            foreach ($step->isBranch() ? [] : ($definition->stepType($step->type)?->outcomes($step, $definition) ?? []) as $outcome) {
+                $options[$outcome->key] = $outcome->label;
+            }
+            $rows[] = [
+                'id' => $id,
+                'number' => $numbers[$id] ?? 0,
+                'name' => $definition->stepLabel($step),
+                'state' => $trace->state,
+                'outcome' => $trace->outcome,
+                'outcome_key' => $trace->outcomeKey,
+                'source' => $trace->source,
+                'why' => $trace->why,
+                'input' => $trace->input,
+                'effects' => $trace->effects,
+                // A decision can be changed where there was a choice, unless it is a read-only record.
+                'options' => count($options) > 1 && in_array($trace->state, [StepTrace::PASSED, StepTrace::STOPPED], true) ? $options : [],
+                'locked' => $readOnly && $trace->source === Decision::RECORD,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** The starting values: the definition's test fields, live. Locked for a read-only item. */
     public function flowTestForm(Schema $schema): Schema
     {
         $components = [];
@@ -477,10 +716,32 @@ trait InteractsWithFlowBuilder
             $components[] = $component instanceof Field ? $component->live(debounce: 400) : $component;
         }
 
-        return $schema->statePath('flowTestInput')->components($components);
+        return $schema->statePath('flowTestInput')->disabled((bool) ($this->flowTestRecord['read_only'] ?? false))->components($components);
     }
 
-    /** At steps with more than one way on, which one the test takes (default: the first forward). */
+    /** "Load from…": a real item's starting values and recorded decisions (FlowDefinition::dryRunLoad()). */
+    public function flowTestSourceForm(Schema $schema): Schema
+    {
+        $definition = $this->flowDefinition();
+        $label = $this->flowTesting ? $definition->dryRunLoadLabel() : null;
+
+        return $schema->statePath('flowTestSource')->components($label === null ? [] : [
+            Select::make('record')
+                ->label($label)
+                ->placeholder((string) __('flow-builder::flow.test.load_placeholder'))
+                ->searchable()
+                ->getSearchResultsUsing(fn (string $search): array => $definition->dryRunSearch($search))
+                ->getOptionLabelUsing(fn (mixed $value): string => $this->flowTestRecord['label'] ?? (is_scalar($value) ? (string) $value : ''))
+                ->native(false)
+                ->live(),
+        ]);
+    }
+
+    /**
+     * At steps with more than one way on, which one the test takes (default: the first forward).
+     *
+     * @deprecated 0.6.0 the test panel now pauses at decisions (flowTestDecide()); kept for hosts that render it
+     */
     public function flowTestChoicesForm(Schema $schema): Schema
     {
         $definition = $this->flowDefinition();

@@ -25,7 +25,8 @@ final readonly class CanvasBuilder
      * @param  array<string, list<string>>  $problems  what the validator found, by step id
      * @param  array<string, list<string>>  $hostProblems  what the host found (e.g. on save), by step id
      * @param  array<string, list<string>>  $warnings  FlowDefinition::warnings(): worth a look, not blocking
-     * @param  Simulation|null  $simulation  the test run, while testing
+     * @param  Simulation|null  $simulation  the test run, while testing (only the steps run so far)
+     * @param  string|null  $current  while testing: the step the run is at, or the one picked in the log
      */
     public function __construct(
         private Flow $flow,
@@ -34,6 +35,7 @@ final readonly class CanvasBuilder
         private array $hostProblems = [],
         private array $warnings = [],
         private ?Simulation $simulation = null,
+        private ?string $current = null,
     ) {}
 
     /**
@@ -88,6 +90,7 @@ final readonly class CanvasBuilder
                 'problems' => [...($this->problems[$step->id] ?? []), ...($this->hostProblems[$step->id] ?? [])],
                 'warnings' => $this->warnings[$step->id] ?? [],
                 'test' => $this->test($step->id),
+                'current' => $this->current !== null && $this->current === $step->id,
                 'first' => $index === 0,
                 'last' => $index === $last,
                 'final' => $final,

@@ -350,14 +350,15 @@ Each problem shows in red on its card. The form will not save until they are fix
 
 ### Test it as…
 
-This is the builder's dry run, on the canvas itself. **Test it as…** above the canvas turns the settings panel into a test panel:
+A test run on the canvas itself, stepped through like a debugger. **Test it as…** above the canvas turns the settings panel into a test panel. Nothing is saved or sent.
 
-- **What you know about the item**: the definition's `dryRunSchema()` fields (by default a text box per `contextFields()` entry). Changes apply as you type.
-- **Decisions along the way**: one choice per step with more than one outcome (approve, send back, reject…). Leave it on *The way forward* or pick another outcome to see what happens then.
-- **The cards** show the result where the steps are: the path lights up, skipped and unreached steps fade, a step that ends the flow turns red, and a step with no way on turns amber. Each card says why it was skipped, which outcome was taken, and what the step would do (step types that implement `Steps\ExplainsDryRun`, otherwise their summary). A branch's *Yes* / *No* lane follows the path.
-- **Where it ends up** and how many steps it went through.
+- **Starting values**: the definition's `dryRunSchema()` fields (by default a text box per `contextFields()` entry). With a loader (`dryRunLoadLabel()`, `dryRunSearch()`, `dryRunLoad()`), the tester can also load a real item instead: its starting values fill in, and the decisions already taken for it (`replay()`) are reused, marked *From record*. A finished item can replay read-only.
+- **Next step** runs one card: it is highlighted as running, then shows what happened (passed, ended here, skipped, waiting for a decision). **Run all** runs on to the end or the next decision. **Reset** goes back to the start and keeps the starting values and the loaded item.
+- **Decisions pause the run.** At a step with more than one outcome and no decision yet, the run stops and the panel (the bottom sheet on a phone) asks which outcome to take, like a breakpoint. With sample values every such step pauses.
+- **The run log** has a row per step: the decision and where it came from (*From record*, *Tester*, *Overridden*, *Only way on*), what the step reads (`stepInput()`), what it does (`effects()`, or `Steps\DescribesEffects` on its type) and why a step was skipped. Clicking a row highlights its card. **Change decision** overrides any decision, recorded ones included (unless read-only): the tester's later decisions are dropped and the steps after it run again.
+- **The cards** show the result where the steps are, and a branch's *Yes* / *No* lane follows the path.
 
-Choosing a card to change it, or **Stop testing**, ends the test. Nothing is saved or sent. In code: `$definition->simulate($flow, $input, ['step-id' => 'outcome-key'])` returns a `DryRun\Simulation`; `dryRun()` still returns the text version.
+Choosing a card to change it, or **Stop testing**, ends the test. In code: `$definition->play($flow, $input, ['step-id' => new Decision('outcome-key', Decision::RECORD)])` returns a `DryRun\Simulation` that pauses at missing decisions (`Simulation::WAITING`); `simulate($flow, $input, ['step-id' => 'outcome-key'])` still takes the first way forward and never pauses; `dryRun()` still returns the text version.
 
 ![Test it as…](docs/images/test-it-as.png)
 
@@ -399,7 +400,13 @@ What a definition can say:
 | `settingsSchema()` | `[]` | Filament fields for the whole flow. If not empty, the Start card opens them. |
 | `startSummary(array $settings)` | `[]` | Chips on the Start card. |
 | `validateSettings(array $settings)` | `[]` | Problems with the flow settings, shown on the Start card. |
-| `dryRunSchema()` | one text field per context field | The form of "Test it as…". |
+| `dryRunSchema()` | one text field per context field | The starting values of "Test it as…". |
+| `play(Flow $flow, array $input, array $decisions)` | walks the flow on screen, pausing at missing decisions | The test run the canvas steps through. Override with `simulate()` if your flow does not run top to bottom. |
+| `effects(Step $step, ?Outcome $outcome, array $input)` | the type's `DescribesEffects`, else `[]` | Lines for the run log: what the step does to the item ("status: draft → review"). `$outcome` is null while it waits. |
+| `stepLabel(Step $step)` | the step's name | How the test run names a step in its outcome, decision prompt and log. Override to translate stored names. |
+| `stepInput(Step $step, array $input)` | the value its condition reads | `label => value` the run log shows as the step's input. |
+| `dryRunLoadLabel()`, `dryRunSearch(string $search)`, `dryRunLoad(string $key)` | no loader | "Load from…": a label, `key => label` search results (only what the user may see), and a `DryRun\DryRunRecord` with starting values, details and recorded decisions. `dryRunLoad()` runs once per load, so audit there. |
+| `replay(Flow $flow, DryRunRecord $record)` | the record's `decisions` | `step id => outcome key` already decided for a loaded item. |
 | `dryRun(Flow $flow, array $input)` | walks the flow on screen | Override to run your own simulator. Returns a `DryRunResult`. |
 | `maxSteps()` | 30 | "+" stops offering steps beyond this. |
 | `newStepId()` | a random id | Override to match ids your app already stores. |
@@ -633,6 +640,7 @@ The trait adds these public members to your page. They all contain `flow`, so th
 | `$flowProblems` | Problems your code found, by step id (or `"start"`). |
 | `selectFlowNode()`, `insertFlowStep()`, `removeFlowStep()`, `moveFlowStep()`, `moveFlowStepUp()`, `moveFlowStepDown()` | What the canvas calls. |
 | `flowStepForm()`, `flowSettingsForm()`, `flowDryRunAction()` | The panel schemas and the "Test it as…" action. |
+| `startFlowTest()`, `flowTestNext()`, `flowTestRunAll()`, `flowTestReset()`, `flowTestDecide()`, `flowTestFocusStep()`, `flowTestUnload()` | The test run's controls. Its state is in `$flowTestInput`, `$flowTestChoices`, `$flowTestRecorded`, `$flowTestOverridden`, `$flowTestRecord` and `$flowTestCursor`. |
 
 A page that needs a definition built with context (the current tenant, a record id) can override `flowDefinition()` and return its own instance. The stand-alone Livewire component `SolutionForest\FilamentFlowBuilder\Livewire\FlowBuilder` (`<livewire:flow-builder definition="purchase" wire:model="flow" />`) uses the same trait.
 
@@ -884,7 +892,7 @@ To report a security problem, read [SECURITY.md](SECURITY.md). Please report it 
 | `Data\Flow`, `Data\Step`, `Data\Condition`, `Data\Outcome`, `Data\StepPreset` | The data. |
 | `Validation\FlowValidator` | Problems by step id. |
 | `Runtime\FlowRunner`, `Runtime\Position`, `Runtime\Events\*` | Running a flow. |
-| `DryRun\FlowWalker`, `DryRun\Simulation`, `DryRun\StepTrace`, `Steps\ExplainsDryRun` | "Test it as…": the test run on the canvas, per step. |
+| `DryRun\FlowWalker`, `DryRun\Simulation`, `DryRun\StepTrace`, `DryRun\Decision`, `DryRun\DryRunRecord`, `Steps\ExplainsDryRun`, `Steps\DescribesEffects` | "Test it as…": the stepped test run on the canvas, per step. |
 | `Actions\DryRunAction`, `DryRun\DryRunResult` | The classic text dry run in a dialog, for hosts that render `flowDryRunAction` themselves. |
 | `FlowDefinition::warnings()` | Amber notes on cards that do not stop saving (blocking problems stay in `validate()`). |
 | `FlowDefinition::context()`, `withContext()`, `InteractsWithFlowBuilder::flowContext()` | Where the flow belongs (the record it is edited on). |
