@@ -618,8 +618,18 @@ button.ffb__node:focus-visible,
     content: "· ";
 }
 
+.ffb__test-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ffb__test-panel > .ffb__panel-title {
+    margin-top: -0.5rem;
+}
+
 .ffb__test-label {
-    margin-top: 1rem;
+    margin-top: 0.25rem;
 }
 
 .ffb__test-result {
@@ -640,6 +650,11 @@ button.ffb__node:focus-visible,
     font-weight: 600;
 }
 
+/* The sheet controls only appear on a phone, where the panel is a bottom sheet. */
+.ffb__sheet-bar {
+    display: none;
+}
+
 @media (max-width: 79.99rem) {
     .ffb {
         grid-template-columns: minmax(0, 1fr);
@@ -647,5 +662,120 @@ button.ffb__node:focus-visible,
 
     .ffb__panel {
         position: static;
+    }
+}
+
+/*
+ * Phone: the settings and test panel slide up over the canvas instead of sitting
+ * below a long flow, so picking a card shows its settings straight away. The
+ * handle folds the sheet down to its title (and, while testing, the outcome) so
+ * the highlighted path on the canvas stays in view.
+ */
+@media (max-width: 47.99rem) {
+    .ffb__canvas {
+        min-height: 0;
+        padding: 1.75rem 0.25rem 2rem;
+    }
+
+    .ffb__toolbar {
+        margin-inline: 0.25rem;
+    }
+
+    .ffb__kind {
+        letter-spacing: 0.03em;
+    }
+
+    .ffb.has-sheet {
+        padding-bottom: 55dvh;
+    }
+
+    .ffb:not(.has-sheet) .ffb__panel {
+        display: none;
+    }
+
+    .ffb__panel {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 30;
+        max-height: 70dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+        border-radius: 1rem 1rem 0 0;
+        box-shadow: 0 -8px 24px -6px rgb(0 0 0 / 0.18);
+    }
+
+    .ffb__sheet-bar {
+        position: sticky;
+        top: -0.5rem;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -0.5rem -1rem 0;
+        padding: 0.25rem 0.5rem;
+        background: var(--ffb-surface);
+    }
+
+    .ffb__sheet-handle {
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 1.75rem;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .ffb__sheet-handle span {
+        width: 2.5rem;
+        height: 0.3125rem;
+        border-radius: 999px;
+        background: var(--ffb-border-strong);
+    }
+
+    .ffb__sheet-close {
+        position: absolute;
+        inset-inline-end: 0.5rem;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--ffb-surface-3);
+        color: var(--ffb-text-muted);
+        cursor: pointer;
+    }
+
+    .ffb__sheet-close svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .ffb__sheet-handle:focus-visible,
+    .ffb__sheet-close:focus-visible {
+        outline: 2px solid var(--ffb-primary);
+        outline-offset: 2px;
+    }
+
+    .ffb__panel.is-collapsed > :not(.ffb__sheet-bar, .ffb__kind, .ffb__panel-title, .ffb__test-panel),
+    .ffb__panel.is-collapsed .ffb__test-panel > :not(.ffb__kind, .ffb__panel-title, .ffb__test-result) {
+        display: none;
+    }
+
+    /* Where the test ends up comes first; the inputs follow. */
+    .ffb__test-panel > .ffb__kind,
+    .ffb__test-panel > .ffb__panel-title {
+        order: -2;
+    }
+
+    .ffb__test-panel > .ffb__test-result {
+        order: -1;
+        margin-top: 0;
+    }
+
+    .ffb.has-sheet:has(.ffb__panel.is-collapsed) {
+        padding-bottom: 10rem;
     }
 }

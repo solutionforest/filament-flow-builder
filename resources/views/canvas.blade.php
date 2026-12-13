@@ -3,10 +3,12 @@
     ['cards' => $cards, 'start' => $start, 'flowDefinition' => $flowDefinition] = $this->flowCanvas();
     $startSelected = $this->flowSelected === $this::FLOW_START;
     $selectedCard = collect($cards)->firstWhere('id', $this->flowSelected);
+    // On a phone the panel is a bottom sheet, shown only while there is something in it.
+    $hasSheet = $this->flowTesting || $startSelected || is_array($selectedCard);
 @endphp
 
-<div @class(['ffb', 'is-testing' => $this->flowTesting]) data-testid="flow-builder" x-data="{ dragging: null, over: null }">
-    <section class="ffb__canvas" aria-label="{{ __('flow-builder::flow.canvas') }}">
+<div @class(['ffb', 'is-testing' => $this->flowTesting, 'has-sheet' => $hasSheet]) data-testid="flow-builder" x-data="{ dragging: null, over: null, sheet: true }">
+    <section class="ffb__canvas" aria-label="{{ __('flow-builder::flow.canvas') }}" x-on:click="if ($event.target.closest('button')) sheet = true">
         @if ($this->flowHasDryRun())
             <div class="ffb__toolbar">
                 @if ($this->flowTesting)
@@ -56,10 +58,30 @@
         </ol>
     </section>
 
-    <aside class="ffb__panel" aria-label="{{ __('flow-builder::flow.panel.label') }}" data-testid="flow-panel">
+    <aside class="ffb__panel" aria-label="{{ __('flow-builder::flow.panel.label') }}" data-testid="flow-panel" x-bind:class="{ 'is-collapsed': ! sheet }">
+        @if ($hasSheet)
+            <div class="ffb__sheet-bar">
+                <button
+                    type="button"
+                    class="ffb__sheet-handle"
+                    x-on:click="sheet = ! sheet"
+                    x-bind:aria-expanded="sheet ? 'true' : 'false'"
+                    aria-label="{{ __('flow-builder::flow.panel.label') }}"
+                    data-testid="flow-sheet-toggle"
+                ><span></span></button>
+                <button
+                    type="button"
+                    class="ffb__sheet-close"
+                    wire:click="{{ $this->flowTesting ? 'stopFlowTest' : 'selectFlowNode(null)' }}"
+                    aria-label="{{ __('flow-builder::flow.test.close') }}"
+                    data-testid="flow-sheet-close"
+                ><x-filament::icon icon="heroicon-m-x-mark" /></button>
+            </div>
+        @endif
+
         @if ($this->flowTesting)
             @php($simulation = $this->flowSimulation())
-            <div data-testid="flow-test-panel">
+            <div class="ffb__test-panel" data-testid="flow-test-panel">
                 <p class="ffb__kind">{{ __('flow-builder::flow.test.kind') }}</p>
                 <h2 class="ffb__panel-title">{{ __('flow-builder::flow.test.heading') }}</h2>
                 <p class="ffb__help">{{ __('flow-builder::flow.test.help') }}</p>

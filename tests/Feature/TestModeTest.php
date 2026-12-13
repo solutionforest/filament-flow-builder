@@ -100,3 +100,19 @@ it('shows only the test panel while testing', function (): void {
         ->call('startFlowTest')
         ->assertDontSee('Select a step to change it');
 });
+
+it('offers the phone sheet controls only while the panel has something in it', function (): void {
+    Livewire::test(FlowBuilder::class, ['definition' => 'purchase', 'flow' => testModeFlow()])
+        ->assertDontSeeHtml('data-testid="flow-sheet-close"')
+        ->call('selectFlowNode', 'manager')
+        ->assertSeeHtml('has-sheet')
+        ->assertSeeHtml('data-testid="flow-sheet-toggle"')
+        ->assertSeeHtml('wire:click="selectFlowNode(null)"')
+        ->call('selectFlowNode', null)
+        ->assertSet('flowSelected', null)
+        ->assertDontSeeHtml('data-testid="flow-sheet-close"')
+        ->call('startFlowTest')
+        ->assertSeeHtml('wire:click="stopFlowTest"')
+        ->call('stopFlowTest')
+        ->assertDontSeeHtml('data-testid="flow-sheet-close"');
+});
