@@ -13,6 +13,9 @@ final readonly class Simulation
 
     public const string STUCK = 'stuck';
 
+    /** A test run that pauses at decisions is waiting for one at $endStepId. */
+    public const string WAITING = 'waiting';
+
     /**
      * @param  array<string, StepTrace>  $steps  by step id, in flow order
      */
@@ -22,6 +25,16 @@ final readonly class Simulation
         public string $outcome,
         public ?string $endStepId = null,
     ) {}
+
+    /**
+     * The steps the run went to, in order (what the player steps through).
+     *
+     * @return list<string>
+     */
+    public function visited(): array
+    {
+        return array_map(strval(...), array_keys(array_filter($this->steps, static fn (StepTrace $trace): bool => $trace->visited())));
+    }
 
     public function trace(string $stepId): ?StepTrace
     {

@@ -1,5 +1,16 @@
 # Upgrading
 
+## From 0.5 to 0.6
+
+Stored flow JSON does not change. "Test it as…" is now a stepped test run.
+
+- **The canvas no longer shows the whole path at once.** The tester presses **Next step** or **Run all**, and the run pauses at every step with more than one outcome until the tester decides. The *Decisions along the way* list is gone from the panel; `flowTestChoicesForm()` stays (deprecated) for hosts that render it.
+- **`flowSimulation()` pauses.** On the host trait it now returns `FlowDefinition::play()` (with `Simulation::WAITING` and `StepTrace::WAITING`). `FlowDefinition::simulate()` and `dryRun()` are unchanged: they never pause.
+- **Definitions that override `simulate()`** to walk the flow their own way should override `play()` too, or the canvas uses the plain walk.
+- **New, optional hooks:** `effects()` / `Steps\DescribesEffects`, `stepInput()`, `stepLabel()`, and a loader (`dryRunLoadLabel()`, `dryRunSearch()`, `dryRunLoad()`, `replay()`).
+- **Data.** `StepTrace` gains `outcomeKey`, `source`, `effects`, `input` and `visited()`; `Simulation` gains `visited()`. `CanvasBuilder` takes the step the run is at, and its cards gain `current`. All new constructor arguments are optional.
+- Run `php artisan filament:assets` again for the new styles.
+
 ## From 0.4 to 0.5
 
 The Composer name and PHP namespace changed in 0.5. Remove the old package requirement, follow the [install instructions](README.md#install) for `solutionforest/filament-flow-builder` and update imports to `SolutionForest\FilamentFlowBuilder`. Laravel discovers the service provider automatically. Run `php artisan filament:assets` again to publish the stylesheet under its new package name. Stored flow JSON stays the same.

@@ -779,3 +779,195 @@ button.ffb__node:focus-visible,
         padding-bottom: 10rem;
     }
 }
+
+/*
+ * Test run player (0.6.0): the card the run is at pulses as running, then settles on what
+ * happened; the panel has the controls, the decision prompt and the run log.
+ */
+.ffb.is-testing .ffb__node.is-current {
+    outline: 2px solid var(--ffb-primary);
+    outline-offset: 3px;
+    animation: ffb-running 0.7s ease-out 1;
+}
+
+.ffb.is-testing .ffb__node.is-test-waiting {
+    border-color: color-mix(in oklab, var(--ffb-warning) 60%, var(--ffb-border));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ffb-warning) 16%, transparent);
+}
+
+.is-test-waiting .ffb__test-state { color: var(--ffb-warning); }
+
+@keyframes ffb-running {
+    0% { outline-color: color-mix(in oklab, var(--ffb-primary) 20%, transparent); box-shadow: 0 0 0 0 color-mix(in oklab, var(--ffb-primary) 35%, transparent); }
+    60% { box-shadow: 0 0 0 8px color-mix(in oklab, var(--ffb-primary) 0%, transparent); }
+    100% { outline-color: var(--ffb-primary); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ffb.is-testing .ffb__node.is-current { animation: none; }
+}
+
+.ffb__test-result--waiting { border-color: color-mix(in oklab, var(--ffb-warning) 55%, var(--ffb-border)); }
+
+.ffb__test-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+}
+
+.ffb__test-decide {
+    padding: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--ffb-warning) 55%, var(--ffb-border));
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--ffb-warning) 7%, var(--ffb-surface));
+}
+
+.ffb__test-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.ffb__test-record {
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--ffb-border);
+    border-radius: 0.625rem;
+    background: var(--ffb-surface-2);
+    font-size: 0.8125rem;
+}
+
+.ffb__test-record-label {
+    margin: 0;
+    font-weight: 600;
+}
+
+.ffb__test-details {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0.375rem 0;
+}
+
+.ffb__test-details > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+}
+
+.ffb__test-details dt {
+    color: var(--ffb-text-muted);
+}
+
+.ffb__test-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ffb__log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ffb__log-row {
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--ffb-border);
+    border-inline-start-width: 3px;
+    border-radius: 0.5rem;
+    background: var(--ffb-surface);
+    font-size: 0.8125rem;
+    min-width: 0;
+}
+
+.ffb__log-row.is-test-passed { border-inline-start-color: var(--ffb-success); }
+.ffb__log-row.is-test-stopped { border-inline-start-color: var(--ffb-danger); }
+.ffb__log-row.is-test-waiting,
+.ffb__log-row.is-test-stuck { border-inline-start-color: var(--ffb-warning); }
+.ffb__log-row.is-test-skipped { border-inline-start-color: var(--ffb-border-strong); }
+.ffb__log-row.is-focused { outline: 2px solid var(--ffb-primary); outline-offset: 1px; }
+
+.ffb__log-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.ffb__log-head:focus-visible {
+    outline: 2px solid var(--ffb-primary);
+    outline-offset: 2px;
+}
+
+.ffb__log-number {
+    color: var(--ffb-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.ffb__log-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ffb__log-line {
+    margin: 0.25rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.ffb__log-key {
+    color: var(--ffb-text-muted);
+}
+
+.ffb__log-key::after {
+    content: ":";
+}
+
+.ffb__log-effect::before {
+    content: "→ ";
+    color: var(--ffb-text-muted);
+}
+
+.ffb__log-why {
+    color: var(--ffb-text-muted);
+}
+
+.ffb__source {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    padding: 0 0.375rem;
+    border-radius: 999px;
+    background: var(--ffb-surface-3);
+    color: var(--ffb-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+}
+
+.ffb__source--record { background: color-mix(in oklab, var(--ffb-info) 14%, var(--ffb-surface)); color: var(--ffb-info); }
+.ffb__source--tester { background: color-mix(in oklab, var(--ffb-primary) 12%, var(--ffb-surface)); color: var(--ffb-primary); }
+.ffb__source--overridden { background: color-mix(in oklab, var(--ffb-warning) 16%, var(--ffb-surface)); color: color-mix(in oklab, var(--ffb-warning) 70%, var(--ffb-text)); }
+
+@media (max-width: 47.99rem) {
+    /* Folded, the sheet keeps the outcome and the controls (inside the result box) in view. */
+    .ffb__panel.is-collapsed .ffb__test-panel > .ffb__test-decide {
+        display: block;
+    }
+
+    .ffb__test-panel > .ffb__test-decide {
+        order: -1;
+    }
+}

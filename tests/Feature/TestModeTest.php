@@ -51,16 +51,20 @@ it('keeps the classic text walk', function (): void {
         ->and($result->outcome)->toBe('Order placed');
 });
 
-it('tests on the canvas: the path lights up, decisions change it, and a card change ends the test', function (): void {
+it('tests on the canvas: steps light up one by one, decisions change the path, and a card change ends the test', function (): void {
     $test = Livewire::test(FlowBuilder::class, ['definition' => 'purchase', 'flow' => testModeFlow()])
         ->call('startFlowTest')
         ->assertSet('flowTesting', true)
         ->assertSeeHtml('data-testid="flow-test-panel"')
         ->assertSee('Stop testing')
         ->set('flowTestInput.amount', '20000')
-        ->assertSeeHtml('data-test-state="passed"')
-        ->assertSee('Through 3 steps')
-        ->set('flowTestChoices.director', 'changes')
+        ->assertDontSeeHtml('data-test-state=')
+        ->call('flowTestNext')
+        ->assertSeeHtml('data-test-state="waiting"')
+        ->call('flowTestDecide', 'manager', 'approve')
+        ->call('flowTestNext')
+        ->call('flowTestDecide', 'director', 'changes')
+        ->call('flowTestRunAll')
         ->assertSeeHtml('data-test-state="stopped"')
         ->assertSeeHtml('data-test-state="not_reached"')
         ->assertSee('Back to');
@@ -88,6 +92,7 @@ it('passes the field context to the canvas and the definition, and shows explana
         ->assertSeeHtml('has-warning')
         ->call('startFlowTest')
         ->set('flowTestInput.department', 'it')
+        ->call('flowTestNext')
         ->assertSee('Asks: Line manager, Nobody yet')
         ->assertSee('Department: it');
 

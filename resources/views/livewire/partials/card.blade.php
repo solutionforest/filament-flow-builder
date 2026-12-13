@@ -1,10 +1,10 @@
 @php
-    /** @var array{id: string, number: int, kind: string, name: string, icon: string, color: string, chips: list<string>, outcomes: list<array{label: string, tone: string}>, condition: string|null, problems: list<string>, warnings: list<string>, test: array{state: string, outcome: string|null, why: string|null, notes: list<string>}|null} $card */
+    /** @var array{id: string, number: int, kind: string, name: string, icon: string, color: string, chips: list<string>, outcomes: list<array{label: string, tone: string}>, condition: string|null, problems: list<string>, warnings: list<string>, test: array{state: string, outcome: string|null, why: string|null, notes: list<string>}|null, current?: bool} $card */
     $test = $card['test'];
     $name = $card['name'] !== '' ? $card['name'] : __('flow-builder::flow.unnamed');
 @endphp
 
-<div @class(['ffb__node', 'is-selected' => $this->flowSelected === $card['id'], 'has-problem' => $card['problems'] !== [], 'has-warning' => $card['warnings'] !== [], 'is-test-'.str_replace('_', '-', $test['state'] ?? '') => $test !== null]) data-testid="flow-card-{{ $card['id'] }}" @if ($test !== null) data-test-state="{{ $test['state'] }}" @endif>
+<div @class(['ffb__node', 'is-selected' => $this->flowSelected === $card['id'], 'has-problem' => $card['problems'] !== [], 'has-warning' => $card['warnings'] !== [], 'is-test-'.str_replace('_', '-', $test['state'] ?? '') => $test !== null, 'is-current' => $card['current'] ?? false]) data-testid="flow-card-{{ $card['id'] }}" @if ($test !== null) data-test-state="{{ $test['state'] }}" @endif @if ($card['current'] ?? false) data-current="true" @endif>
     <button type="button" class="ffb__select" wire:click="selectFlowNode({{ \Illuminate\Support\Js::from($card['id']) }})" aria-pressed="{{ $this->flowSelected === $card['id'] ? 'true' : 'false' }}">
         <span class="ffb__head">
             <span class="ffb__icon ffb__icon--{{ $card['color'] }}"><x-filament::icon :icon="$card['icon']" /></span>

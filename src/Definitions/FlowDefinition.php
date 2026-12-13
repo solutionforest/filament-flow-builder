@@ -12,11 +12,15 @@ use InvalidArgumentException;
 use SolutionForest\FilamentFlowBuilder\Conditions\ConditionType;
 use SolutionForest\FilamentFlowBuilder\Conditions\ValueCondition;
 use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
 use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\DryRun\Decision;
+use SolutionForest\FilamentFlowBuilder\DryRun\DryRunRecord;
 use SolutionForest\FilamentFlowBuilder\DryRun\DryRunResult;
 use SolutionForest\FilamentFlowBuilder\DryRun\FlowWalker;
 use SolutionForest\FilamentFlowBuilder\DryRun\Simulation;
 use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\DescribesEffects;
 use SolutionForest\FilamentFlowBuilder\Steps\StepType;
 
 /**
@@ -141,6 +145,102 @@ abstract class FlowDefinition
     public function simulate(Flow $flow, array $input, array $choices = []): Simulation
     {
         return app(FlowWalker::class)->simulate($this, $flow, $input, $choices);
+    }
+
+    /**
+     * The test run the canvas steps through: known decisions are used, and the run pauses at the
+     * first step that offers more than one outcome and has none. Override it (with simulate())
+     * when your flow does not run top to bottom.
+     *
+     * @param  array<string, mixed>  $input
+     * @param  array<string, Decision>  $decisions  step id => decision
+     */
+    public function play(Flow $flow, array $input, array $decisions = []): Simulation
+    {
+        return app(FlowWalker::class)->play($this, $flow, $input, $decisions);
+    }
+
+    /**
+     * What a step does to the item in a test run, as short lines for the run log ("status: draft →
+     * review"). $outcome is null while the step waits for a decision. By default the step type
+     * answers when it implements DescribesEffects.
+     *
+     * @param  array<string, mixed>  $input
+     * @return list<string>
+     */
+    public function effects(Step $step, ?Outcome $outcome, array $input): array
+    {
+        $type = $this->stepType($step->type);
+
+        return $type instanceof DescribesEffects ? $type->effects($step, $this, $input, $outcome) : [];
+    }
+
+    /** How the test run names a step (outcome, decision prompt, run log). Override to translate stored names. */
+    public function stepLabel(Step $step): string
+    {
+        return $step->name !== '' ? $step->name : (string) __('flow-builder::flow.unnamed');
+    }
+
+    /**
+     * What a step reads from the starting values, label => value, for the run log. By default the
+     * context field its condition looks at (the built-in value condition's "field").
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, string>
+     */
+    public function stepInput(Step $step, array $input): array
+    {
+        $field = $step->when?->settings['field'] ?? null;
+        if (! is_string($field) || $field === '') {
+            return [];
+        }
+        $value = $input[$field] ?? null;
+
+        return [$this->contextFields()[$field] ?? $field => match (true) {
+            is_bool($value) => (string) __($value ? 'flow-builder::flow.yes' : 'flow-builder::flow.no'),
+            is_scalar($value) => (string) $value,
+            default => '—',
+        }];
+    }
+
+    /**
+     * "Load from…" in the test panel: its label, or null for no loader. Pair it with
+     * dryRunSearch() and dryRunLoad().
+     */
+    public function dryRunLoadLabel(): ?string
+    {
+        return null;
+    }
+
+    /**
+     * Items the tester may load, key => label. Only offer what the signed-in user may see.
+     *
+     * @return array<array-key, string> numeric keys (record ids) are fine; they come back as strings
+     */
+    public function dryRunSearch(string $search): array
+    {
+        return [];
+    }
+
+    /**
+     * Loads one item for a test run: its starting values and recorded decisions. Called once per
+     * load, so it is the place to audit who tested with what. Return null when the user may not
+     * see it.
+     */
+    public function dryRunLoad(string $key): ?DryRunRecord
+    {
+        return null;
+    }
+
+    /**
+     * The decisions already taken for a loaded item, step id => outcome key: the run uses them
+     * ("from record") and pauses only where there is none.
+     *
+     * @return array<string, string>
+     */
+    public function replay(Flow $flow, DryRunRecord $record): array
+    {
+        return $record->decisions;
     }
 
     /**
