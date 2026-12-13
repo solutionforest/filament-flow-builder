@@ -120,7 +120,7 @@
                 </div>
 
                 @if ($waiting !== null)
-                    <div class="ffb__test-decide" role="group" aria-labelledby="ffb-decide-title" data-testid="flow-test-decide" x-init="sheet = true">
+                    <div class="ffb__test-decide" role="group" aria-labelledby="ffb-decide-title" data-testid="flow-test-decide">
                         <p class="ffb__label" id="ffb-decide-title">{{ __('flow-builder::flow.test.decide_heading') }}</p>
                         <p class="ffb__help">{{ __('flow-builder::flow.test.decide_help', ['step' => $waiting['name']]) }}</p>
                         <div class="ffb__test-controls">
