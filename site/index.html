@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filament Flow Builder | Approval flows for Filament v5</title>
+    <meta name="description" content="Card-based approval and workflow builder for Filament v5. Define step types and conditions in PHP; let editors design their own flows in the panel.">
+    <link rel="canonical" href="https://solutionforest.github.io/filament-flow-builder/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Filament Flow Builder">
+    <meta property="og:title" content="Filament Flow Builder | Approval flows for Filament v5">
+    <meta property="og:description" content="Define step types and conditions in code; let people design their own approval flows.">
+    <meta property="og:url" content="https://solutionforest.github.io/filament-flow-builder/">
+    <meta property="og:image" content="https://solutionforest.github.io/filament-flow-builder/assets/social-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#d97706">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Filament Flow Builder",
+        "url": "https://solutionforest.github.io/filament-flow-builder/",
+        "image": "https://solutionforest.github.io/filament-flow-builder/assets/social-cover.jpg",
+        "description": "A card-based approval and workflow builder for Filament v5.",
+        "applicationCategory": "DeveloperApplication",
+        "softwareRequirements": "PHP ^8.3, Laravel 13, Filament ^5.0, Livewire ^4.0",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "author": {"@type": "Organization", "name": "Solution Forest", "url": "https://github.com/solutionforest"}
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="./">Filament Flow Builder</a>
+            <nav aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#install">Install</a>
+                <a href="#screens">Screenshots</a>
+                <a href="https://github.com/solutionforest/filament-flow-builder">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container hero" aria-labelledby="page-title">
+            <p class="platform">Laravel 13 · Filament 5 · Livewire 4</p>
+            <h1 id="page-title">Approval flows your users design themselves</h1>
+            <p class="intro">You define which steps and conditions a flow may use, in PHP. Your users add steps with "+", reorder them, branch with conditions and try a flow before saving. A small runner moves real items through it and fires events. Your app keeps the facts.</p>
+            <div class="actions">
+                <a class="button primary" href="#install">Get started</a>
+                <a class="button" href="https://github.com/solutionforest/filament-flow-builder#readme">Read the documentation</a>
+                <a class="button" href="https://github.com/solutionforest/filament-flow-builder/blob/main/docs/guide.md">Usage guide</a>
+            </div>
+            <img class="cover" src="assets/social-cover.jpg" width="1280" height="720" alt="Filament Flow Builder: card-based approval flows for Filament v5" fetchpriority="high">
+        </section>
+
+        <section class="container section" id="features" aria-labelledby="features-title">
+            <h2 id="features-title">Features</h2>
+            <div class="feature-grid">
+                <article><h3>Card canvas</h3><p>Start and Finish cards, a "+" between steps, drag-and-drop or Move up/down, and a summary on every card.</p></article>
+                <article><h3>Step types in code</h3><p>Built-in Approval (any, all or a number) and Parallel review. Add your own by extending one class.</p></article>
+                <article><h3>Conditions and branches</h3><p>"Only when…" on any step, and If / else branches with a path per answer.</p></article>
+                <article><h3>Validation</h3><p>A step's problems show in red on its card, and a flow with problems will not save.</p></article>
+                <article><h3>Test it as…</h3><p>Step through an example item to see which steps it passes or skips, without saving.</p></article>
+                <article><h3>Runner and events</h3><p><code>start()</code> and <code>decide()</code> move an item along and fire <code>StepReached</code>, <code>OutcomeChosen</code>, <code>FlowFinished</code> and more.</p></article>
+                <article><h3>No tables of its own</h3><p>A flow is plain JSON in a column you choose. Users, status and audit log stay in your app.</p></article>
+                <article><h3>Theme, dark mode, languages</h3><p>Follows your panel's colours. English, Chinese, Japanese, Korean, Spanish, French, German and Portuguese.</p></article>
+            </div>
+        </section>
+
+        <section class="container section" id="install" aria-labelledby="install-title">
+            <h2 id="install-title">Install</h2>
+            <p>Requires PHP 8.3+, Laravel 13, Filament 5 and Livewire 4.</p>
+<pre><code>composer config repositories.flow-builder vcs https://github.com/solutionforest/filament-flow-builder
+composer require "solutionforest/filament-flow-builder:^0.5.2"
+php artisan filament:assets</code></pre>
+            <p>Then follow the <a href="https://github.com/solutionforest/filament-flow-builder#quick-start-an-approval-flow-in-five-files">quick start: an approval flow in five files</a>.</p>
+        </section>
+
+        <section class="container section" id="screens" aria-labelledby="screens-title">
+            <h2 id="screens-title">Screenshots</h2>
+            <div class="shots">
+                <img src="assets/builder.png" alt="The builder: Start, steps, Finish and the settings panel of the selected step" loading="lazy">
+                <img src="assets/test-it-as.png" alt="Test it as: stepping through a flow with an example item" loading="lazy">
+                <img src="assets/dark.png" alt="The builder in dark mode" loading="lazy">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">MIT licensed · Built by <a href="https://github.com/solutionforest">Solution Forest</a> · <a href="https://github.com/solutionforest/filament-flow-builder">Source on GitHub</a></div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+name: Pages
+
+# Publishes site/ (plus screenshots from docs/images) to GitHub Pages from main.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'docs/images/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy images into the site
+        run: |
+          for f in social-cover.jpg builder.png test-it-as.png dark.png; do
+            cp "docs/images/$f" "site/assets/$f"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
