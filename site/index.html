@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Filament Flow Builder | Approval flows for Filament v5</title>
+    <title>Filament Flow Builder tutorial: build an approval flow in Filament v5</title>
     <meta name="description" content="Card-based approval and workflow builder for Filament v5. Define step types and conditions in PHP; let editors design their own flows in the panel.">
     <link rel="canonical" href="https://solutionforest.github.io/filament-flow-builder/">
     <meta property="og:type" content="website">
@@ -35,60 +35,243 @@
         <div class="container header-content">
             <a class="brand" href="./">Filament Flow Builder</a>
             <nav aria-label="Main navigation">
-                <a href="#features">Features</a>
-                <a href="#install">Install</a>
-                <a href="#screens">Screenshots</a>
+                <a href="#install">Tutorial</a>
+                <a href="https://github.com/solutionforest/filament-flow-builder#readme">README</a>
                 <a href="https://github.com/solutionforest/filament-flow-builder">GitHub</a>
             </nav>
         </div>
     </header>
-
     <main>
         <section class="container hero" aria-labelledby="page-title">
-            <p class="platform">Laravel 13 · Filament 5 · Livewire 4</p>
-            <h1 id="page-title">Approval flows your users design themselves</h1>
-            <p class="intro">You define which steps and conditions a flow may use, in PHP. Your users add steps with "+", reorder them, branch with conditions and try a flow before saving. A small runner moves real items through it and fires events. Your app keeps the facts.</p>
-            <div class="actions">
-                <a class="button primary" href="#install">Get started</a>
-                <a class="button" href="https://github.com/solutionforest/filament-flow-builder#readme">Read the documentation</a>
-                <a class="button" href="https://github.com/solutionforest/filament-flow-builder/blob/main/docs/guide.md">Usage guide</a>
-            </div>
-            <img class="cover" src="assets/social-cover.jpg" width="1280" height="720" alt="Filament Flow Builder: card-based approval flows for Filament v5" fetchpriority="high">
+            <p class="platform">Tutorial · Laravel 13 · Filament 5 · Livewire 4</p>
+            <h1 id="page-title">Build an approval flow in Filament, in about 15 minutes</h1>
+            <p class="intro">You define which steps and conditions a flow may use, in PHP. Your users then design their own approval chains in the panel. By the end of this page you will have a working editor, a custom step, a test run, and real items moving through a saved flow.</p>
+            <img class="cover" src="assets/social-cover.jpg" width="1280" height="720" alt="Filament Flow Builder: a flow with Start, Manager approval, a conditional Director approval and Order placed" fetchpriority="high">
         </section>
-
-        <section class="container section" id="features" aria-labelledby="features-title">
-            <h2 id="features-title">Features</h2>
-            <div class="feature-grid">
-                <article><h3>Card canvas</h3><p>Start and Finish cards, a "+" between steps, drag-and-drop or Move up/down, and a summary on every card.</p></article>
-                <article><h3>Step types in code</h3><p>Built-in Approval (any, all or a number) and Parallel review. Add your own by extending one class.</p></article>
-                <article><h3>Conditions and branches</h3><p>"Only when…" on any step, and If / else branches with a path per answer.</p></article>
-                <article><h3>Validation</h3><p>A step's problems show in red on its card, and a flow with problems will not save.</p></article>
-                <article><h3>Test it as…</h3><p>Step through an example item to see which steps it passes or skips, without saving.</p></article>
-                <article><h3>Runner and events</h3><p><code>start()</code> and <code>decide()</code> move an item along and fire <code>StepReached</code>, <code>OutcomeChosen</code>, <code>FlowFinished</code> and more.</p></article>
-                <article><h3>No tables of its own</h3><p>A flow is plain JSON in a column you choose. Users, status and audit log stay in your app.</p></article>
-                <article><h3>Theme, dark mode, languages</h3><p>Follows your panel's colours. English, Chinese, Japanese, Korean, Spanish, French, German and Portuguese.</p></article>
-            </div>
-        </section>
-
-        <section class="container section" id="install" aria-labelledby="install-title">
-            <h2 id="install-title">Install</h2>
-            <p>Requires PHP 8.3+, Laravel 13, Filament 5 and Livewire 4.</p>
+        <div class="container layout">
+            <aside class="toc" aria-label="On this page"><strong>Steps</strong><ol><li><a href="#install">Install</a></li><li><a href="#define">Define what a flow may contain</a></li><li><a href="#step">Add a step type of your own</a></li><li><a href="#register">Register the plugin</a></li><li><a href="#model">Store flows in a JSON column</a></li><li><a href="#form">Put the builder in a form</a></li><li><a href="#design">Design a flow in the panel</a></li><li><a href="#test">Test it before saving</a></li><li><a href="#condition">Add your own condition</a></li><li><a href="#run">Run real items through a flow</a></li><li><a href="#next">Where next</a></li></ol></aside>
+            <article class="doc">
+<section id="install"><h2><span class="n">1</span>Install</h2>
+<p>You need a Laravel 13 app with a Filament 5 panel. Run these in the app. Composer reads repositories only from the root project, so add the GitHub source first.</p>
 <pre><code>composer config repositories.flow-builder vcs https://github.com/solutionforest/filament-flow-builder
-composer require "solutionforest/filament-flow-builder:^0.5.2"
+composer require &quot;solutionforest/filament-flow-builder:^0.5.2&quot;
 php artisan filament:assets</code></pre>
-            <p>Then follow the <a href="https://github.com/solutionforest/filament-flow-builder#quick-start-an-approval-flow-in-five-files">quick start: an approval flow in five files</a>.</p>
-        </section>
+<p>There are no migrations and no config file. Run <code>filament:assets</code> again after you update the package.</p></section>
 
-        <section class="container section" id="screens" aria-labelledby="screens-title">
-            <h2 id="screens-title">Screenshots</h2>
-            <div class="shots">
-                <img src="assets/builder.png" alt="The builder: Start, steps, Finish and the settings panel of the selected step" loading="lazy">
-                <img src="assets/test-it-as.png" alt="Test it as: stepping through a flow with an example item" loading="lazy">
-                <img src="assets/dark.png" alt="The builder in dark mode" loading="lazy">
-            </div>
-        </section>
+<section id="define"><h2><span class="n">2</span>Define what a flow may contain</h2>
+<p>A <em>definition</em> is the rulebook: which step types "+" offers, who can approve, which teams can review in parallel, and which values conditions can look at. Create <code>app/Flows/PurchaseFlow.php</code>:</p>
+<pre><code>&lt;?php
+
+namespace App\Flows;
+
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\ApprovalStep;
+use SolutionForest\FilamentFlowBuilder\Steps\ParallelApprovalStep;
+
+class PurchaseFlow extends FlowDefinition
+{
+    public static function key(): string
+    {
+        return &#x27;purchase&#x27;;
+    }
+
+    // What &quot;+&quot; offers.
+    protected function stepTypeClasses(): array
+    {
+        return [ApprovalStep::class, ParallelApprovalStep::class, BudgetCheckStep::class];
+    }
+
+    public function startLabel(): string
+    {
+        return &#x27;Staff member submits a purchase&#x27;;
+    }
+
+    public function finishLabel(): string
+    {
+        return &#x27;Order placed&#x27;;
+    }
+
+    // Who an Approval step can ask.
+    public function approvers(): array
+    {
+        return [&#x27;manager&#x27; =&gt; &#x27;Line manager&#x27;, &#x27;finance&#x27; =&gt; &#x27;Finance team&#x27;, &#x27;director&#x27; =&gt; &#x27;Director&#x27;];
+    }
+
+    // Which teams a Parallel review can ask.
+    public function teams(): array
+    {
+        return [&#x27;finance&#x27; =&gt; &#x27;Finance team&#x27;, &#x27;it&#x27; =&gt; &#x27;IT team&#x27;, &#x27;legal&#x27; =&gt; &#x27;Legal&#x27;];
+    }
+
+    // What conditions and &quot;Test it as…&quot; can look at. Your app supplies the values when it runs a flow.
+    public function contextFields(): array
+    {
+        return [&#x27;amount&#x27; =&gt; &#x27;Amount (HKD)&#x27;, &#x27;department&#x27; =&gt; &#x27;Department&#x27;];
+    }
+}</code></pre>
+<p class="tip"><strong>Remember:</strong> designers can only pick what this class allows. Your app keeps all the facts (users, status, logs); the plugin only edits the flow.</p></section>
+
+<section id="step"><h2><span class="n">3</span>Add a step type of your own</h2>
+<p>Approval and Parallel review are built in. Anything else is one class. This <code>BudgetCheckStep</code> has a settings field, a card summary, two outcomes (one goes on, one sends the item back to the start) and a validation rule. Create <code>app/Flows/BudgetCheckStep.php</code>:</p>
+<pre><code>&lt;?php
+
+namespace App\Flows;
+
+use SolutionForest\FilamentFlowBuilder\Data\Outcome;
+use SolutionForest\FilamentFlowBuilder\Data\Step;
+use SolutionForest\FilamentFlowBuilder\Definitions\FlowDefinition;
+use SolutionForest\FilamentFlowBuilder\Steps\AbstractStepType;
+use Filament\Forms\Components\TextInput;
+
+class BudgetCheckStep extends AbstractStepType
+{
+    public static function key(): string { return &#x27;budget-check&#x27;; }
+    public function label(): string { return &#x27;Budget check&#x27;; }
+    public function description(): string { return &#x27;Confirm the budget code has room for it.&#x27;; }
+    public function icon(): string { return &#x27;heroicon-m-banknotes&#x27;; }
+    public function color(): string { return &#x27;info&#x27;; }
+
+    // The settings panel: any Filament fields.
+    public function schema(FlowDefinition $definition): array
+    {
+        return [TextInput::make(&#x27;budget_code&#x27;)-&gt;label(&#x27;Budget code&#x27;)-&gt;live(onBlur: true)];
+    }
+
+    // Chips on the card.
+    public function summary(Step $step, FlowDefinition $definition): array
+    {
+        return filled($step-&gt;settings[&#x27;budget_code&#x27;] ?? null) ? [&#x27;Code &#x27;.$step-&gt;settings[&#x27;budget_code&#x27;]] : [];
+    }
+
+    // The ways out of this step, and where each one goes.
+    public function outcomes(Step $step, FlowDefinition $definition): array
+    {
+        return [
+            new Outcome(&#x27;funded&#x27;, &#x27;Funded&#x27;, Outcome::NEXT, &#x27;success&#x27;),
+            new Outcome(&#x27;no-budget&#x27;, &#x27;No budget&#x27;, Outcome::START, &#x27;danger&#x27;),
+        ];
+    }
+
+    // Problems are shown on the card and stop the form from saving.
+    public function validate(Step $step, FlowDefinition $definition): array
+    {
+        return blank($step-&gt;settings[&#x27;budget_code&#x27;] ?? null) ? [&#x27;Give the budget code.&#x27;] : [];
+    }
+}</code></pre></section>
+
+<section id="register"><h2><span class="n">4</span>Register the plugin</h2>
+<p>In <code>app/Providers/Filament/AdminPanelProvider.php</code>:</p>
+<pre><code>use App\Flows\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\FlowBuilderPlugin;
+
+return $panel
+    // …
+    -&gt;plugin(FlowBuilderPlugin::make()-&gt;definitions([PurchaseFlow::class]));</code></pre></section>
+
+<section id="model"><h2><span class="n">5</span>Store flows in a JSON column</h2>
+<p>A flow is plain JSON. Any model with a JSON column works.</p>
+<pre><code>// database/migrations/xxxx_create_approval_flows_table.php
+Schema::create(&#x27;approval_flows&#x27;, function (Blueprint $table): void {
+    $table-&gt;id();
+    $table-&gt;string(&#x27;name&#x27;);
+    $table-&gt;json(&#x27;flow&#x27;);
+    $table-&gt;timestamps();
+});</code></pre><pre><code>// app/Models/ApprovalFlow.php
+class ApprovalFlow extends Model
+{
+    protected $fillable = [&#x27;name&#x27;, &#x27;flow&#x27;];
+
+    protected $casts = [&#x27;flow&#x27; =&gt; &#x27;array&#x27;];
+}</code></pre></section>
+
+<section id="form"><h2><span class="n">6</span>Put the builder in a form</h2>
+<p>In your Filament resource:</p>
+<pre><code>use App\Flows\PurchaseFlow;
+use SolutionForest\FilamentFlowBuilder\Forms\FlowBuilderField;
+use Filament\Forms\Components\TextInput;
+
+public static function form(Schema $schema): Schema
+{
+    return $schema-&gt;columns(1)-&gt;components([
+        TextInput::make(&#x27;name&#x27;)-&gt;required(),
+        FlowBuilderField::make(&#x27;flow&#x27;)-&gt;label(&#x27;Approval flow&#x27;)-&gt;definition(PurchaseFlow::class),
+    ]);
+}</code></pre>
+<p>Open the resource, create a record, and the builder appears in the form.</p>
+<img class="shot" src="assets/edit-page.png" alt="The resource's edit page with the builder in the form" loading="lazy"></section>
+
+<section id="design"><h2><span class="n">7</span>Design a flow in the panel</h2>
+<ol class="how">
+<li><strong>Add a step.</strong> Click any "+" between two cards. You get the step types your definition allows.<img class="shot" src="assets/add-step.png" alt="The plus menu listing step types" loading="lazy"></li>
+<li><strong>Set it up.</strong> Select a card to open its settings: name, approvers, how many must approve, a reminder, and "Only when …". The panel also shows where each outcome leads.<img class="shot narrow" src="assets/step-panel.png" alt="Settings panel of an approval step" loading="lazy"></li>
+<li><strong>Make it conditional.</strong> Under "Only when …" choose <em>A value matches</em>, for example <code>amount</code> is more than <code>10000</code>. The step is drawn as a branch: <strong>Yes</strong> runs it, <strong>No</strong> skips it.</li>
+<li><strong>Reorder.</strong> Drag a card, or use Move up / Move down in its menu.</li>
+<li><strong>Fix problems.</strong> A step's problems show in red on its card. The form will not save until they are fixed.<img class="shot" src="assets/problems.png" alt="A step with a problem shown in red" loading="lazy"></li>
+</ol></section>
+
+<section id="test"><h2><span class="n">8</span>Test it before saving</h2>
+<p>Click <strong>Test it as…</strong> above the canvas. Nothing is saved or sent.</p>
+<ol class="how">
+<li>Fill in starting values, for example amount 25000. You can also load a real item if your definition provides a loader.</li>
+<li><strong>Next step</strong> runs one card. <strong>Run all</strong> runs to the end or to the next decision. <strong>Reset</strong> starts over.</li>
+<li>When a step has more than one outcome, the run pauses and asks which one to take, like a breakpoint.</li>
+<li>The run log shows each decision, what the step read, and why a step was skipped. Click a row to highlight its card.</li>
+</ol>
+<img class="shot" src="assets/test-it-as.png" alt="Test it as: paused at a decision, with the run log" loading="lazy"></section>
+
+<section id="condition"><h2><span class="n">9</span>Add your own condition</h2>
+<p>The built-in condition compares one value with what the designer typed. For anything else, implement <code>ConditionType</code> and list it in your definition's <code>conditionTypeClasses()</code>:</p>
+<pre><code>class PurchaseFlow extends FlowDefinition
+{
+    public static function key(): string { return &#x27;purchase&#x27;; }
+}</code></pre></section>
+
+<section id="run"><h2><span class="n">10</span>Run real items through a flow</h2>
+<p>The builder edits flows. <code>FlowRunner</code> runs them. It is stateless: you store where an item is (a <code>Position</code>) and pass it back on the next decision. It works from a controller, a job or a command.</p>
+<pre><code>use SolutionForest\FilamentFlowBuilder\Data\Flow;
+use SolutionForest\FilamentFlowBuilder\Runtime\FlowRunner;
+use SolutionForest\FilamentFlowBuilder\Runtime\Position;
+
+$runner = app(FlowRunner::class);
+$definition = new PurchaseFlow;
+$flow = Flow::fromArray($approvalFlow-&gt;flow);                  // the JSON column
+$context = [&#x27;amount&#x27; =&gt; $purchase-&gt;amount, &#x27;department&#x27; =&gt; $purchase-&gt;department];
+
+// Submit: the item goes to the first step whose condition holds.
+$position = $runner-&gt;start($definition, $flow, $context);
+$purchase-&gt;update([&#x27;flow_position&#x27; =&gt; $position-&gt;toArray()]);
+
+// Later, someone acts on the step it is at.
+$position = $runner-&gt;decide($definition, $flow, Position::fromArray($purchase-&gt;flow_position), &#x27;approve&#x27;, $context);
+$purchase-&gt;update([&#x27;flow_position&#x27; =&gt; $position-&gt;toArray()]);
+
+$position-&gt;state;    // Position::AT_STEP, Position::RETURNED or Position::FINISHED
+$position-&gt;stepId;   // the step it is at, when AT_STEP</code></pre>
+<p>Then listen to the events for notifications, tasks and audit:</p>
+<table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody>
+<tr><td><code>StepReached</code></td><td>An item arrives at a step: notify its approvers</td></tr>
+<tr><td><code>StepSkipped</code></td><td>A step's condition did not hold</td></tr>
+<tr><td><code>OutcomeChosen</code></td><td>Someone approved, rejected, …</td></tr>
+<tr><td><code>FlowReturned</code></td><td>An outcome sent it back to the start</td></tr>
+<tr><td><code>FlowFinished</code></td><td>Every step is done</td></tr></tbody></table>
+<pre><code>use SolutionForest\FilamentFlowBuilder\Runtime\Events\StepReached;
+
+Event::listen(function (StepReached $event): void {
+    $approvers = $event-&gt;step-&gt;settings[&#x27;approvers&#x27;] ?? [];
+    // Notify them, create a task, remind after $event-&gt;step-&gt;reminderDays days, …
+});</code></pre>
+<p>With an amount of HKD 25,000 the example flow fires <code>StepReached</code> and <code>OutcomeChosen</code> for each step, then <code>FlowFinished</code>. With HKD 5,000 the director's step is <code>StepSkipped</code> instead.</p></section>
+
+<section id="next"><h2><span class="n">11</span>Where next</h2>
+<ul>
+<li><a href="https://github.com/solutionforest/filament-flow-builder/blob/main/docs/guide.md">Usage guide</a>: a complete purchase-request app with approvers, status, Approve / Request changes, audit log and reminders.</li>
+<li><a href="https://github.com/solutionforest/filament-flow-builder#readme">README</a>: the full reference, multi-panel use, view and translation overrides.</li>
+<li>Dark mode and nine languages work out of the box.<img class="shot" src="assets/dark.png" alt="The builder in dark mode" loading="lazy"></li>
+<li><a href="https://github.com/solutionforest/filament-flow-builder/issues">Report an issue</a> or open a pull request.</li>
+</ul></section>
+            </article>
+        </div>
     </main>
-
     <footer>
         <div class="container">MIT licensed · Built by <a href="https://github.com/solutionforest">Solution Forest</a> · <a href="https://github.com/solutionforest/filament-flow-builder">Source on GitHub</a></div>
     </footer>
