@@ -28,7 +28,9 @@ Standalone Filament plugin — no other package required, no database tables of 
 
 > **Website:** [solutionforest.github.io/filament-flow-builder](https://solutionforest.github.io/filament-flow-builder/)
 
-> **Building a real process?** Read the **[usage guide](docs/guide.md)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.
+> **Using an AI coding agent?** Point it at [SKILLS.md](SKILLS.md): short recipes for installing, adding steps and conditions, and running flows.
+
+> **Building a real process?** Read the **[usage guide](https://solutionforest.github.io/filament-flow-builder/guide.html)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.
 
 > **Contributing:** this repository is the source of truth. Open [issues](https://github.com/solutionforest/filament-flow-builder/issues) and [pull requests](https://github.com/solutionforest/filament-flow-builder/pulls) here — see [CONTRIBUTING.md](CONTRIBUTING.md).
 

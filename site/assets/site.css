@@ -39,3 +39,7 @@ code{font:.9em ui-monospace,Menlo,Consolas,monospace}p code,li code,td code{back
 table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
 section{scroll-margin-top:16px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.toc{position:static}}
+.guide{max-width:860px;padding-top:32px;padding-bottom:48px}
+.guide img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:10px}
+.guide h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.guide table{display:block;overflow:auto}
