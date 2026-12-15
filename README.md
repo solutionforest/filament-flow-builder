@@ -55,7 +55,6 @@ Standalone Filament plugin — no other package required, no database tables of 
 - [Security](#security)
 - [Reference](#reference)
 - [Developing the plugin](#developing-the-plugin)
-- [Roadmap](#roadmap)
 - [Licence](#licence)
 
 ---
@@ -917,14 +916,6 @@ composer format     # Pint
 The workbench panel (`workbench/`) uses the `PurchaseFlow` and `BudgetCheckStep` from `tests/Support`.
 
 Open issues and pull requests against **this** repository. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Roadmap
-
-1. **M1: the plugin.** ✅ Data, field, canvas, drag, conditions, validator, runner, events, three languages.
-2. **M2: runs in a real CMS.** ✅ Parallel review, presets, reminders, flow settings, "Test it as…", the host trait. A *Settings → Workflows* screen uses the plugin.
-3. **M2.5: richer testing.** ✅ Test mode on the canvas with decisions, explanations, warnings and the host's context.
-4. **M2.6: branches.** ✅ If / else with a path per answer, nested branches, drag between paths, test mode and runner follow the path.
-5. **M3: release.** ✅ [Tagged releases](https://github.com/solutionforest/filament-flow-builder/tags). More built-in step types if useful (for example notify-only).
 
 ## Licence
 
