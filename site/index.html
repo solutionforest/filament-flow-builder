@@ -47,6 +47,7 @@
             <p class="platform">Tutorial · Laravel 13 · Filament 5 · Livewire 4</p>
             <h1 id="page-title">Build an approval flow in Filament, in about 15 minutes</h1>
             <p class="intro">You define which steps and conditions a flow may use, in PHP. Your users then design their own approval chains in the panel. By the end of this page you will have a working editor, a custom step, a test run, and real items moving through a saved flow.</p>
+            <p>Jump to the <a href="#design">video walkthroughs in steps 7 and 8</a> or <a href="videos/">browse all three videos and transcripts</a>.</p>
             <img class="cover" src="assets/social-cover.jpg" width="1280" height="720" alt="Filament Flow Builder: a flow with Start, Manager approval, a conditional Director approval and Order placed" fetchpriority="high">
         </section>
         <div class="container layout">
@@ -101,7 +102,7 @@ class PurchaseFlow extends FlowDefinition
     // Which teams a Parallel review can ask.
     public function teams(): array
     {
-        return [&#x27;finance&#x27; =&gt; &#x27;Finance team&#x27;, &#x27;it&#x27; =&gt; &#x27;IT team&#x27;, &#x27;legal&#x27; =&gt; &#x27;Legal&#x27;];
+        return [&#x27;legal&#x27; =&gt; &#x27;Legal&#x27;, &#x27;it&#x27; =&gt; &#x27;IT&#x27;, &#x27;finance&#x27; =&gt; &#x27;Finance&#x27;];
     }
 
     // What conditions and &quot;Test it as…&quot; can look at. Your app supplies the values when it runs a flow.
@@ -202,21 +203,35 @@ public static function form(Schema $schema): Schema
 <img class="shot" src="assets/edit-page.png" alt="The resource's edit page with the builder in the form" loading="lazy"></section>
 
 <section id="design"><h2><span class="n">7</span>Design a flow in the panel</h2>
+<p>Start with an <strong>Approval</strong> step for the line manager. Add a second approval for the director, then drag the cards into the order you want.</p>
+<video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-label="Add and reorder approvals"
+       poster="videos/01-add-and-reorder.jpg" src="videos/01-add-and-reorder.mp4"></video>
+<p><a href="videos/#approvals">Add and reorder approvals (0:31) · Transcript and download</a></p>
 <ol class="how">
 <li><strong>Add a step.</strong> Click any "+" between two cards. You get the step types your definition allows.<img class="shot" src="assets/add-step.png" alt="The plus menu listing step types" loading="lazy"></li>
 <li><strong>Set it up.</strong> Select a card to open its settings: name, approvers, how many must approve, a reminder, and "Only when …". The panel also shows where each outcome leads.<img class="shot narrow" src="assets/step-panel.png" alt="Settings panel of an approval step" loading="lazy"></li>
 <li><strong>Make it conditional.</strong> Under "Only when …" choose <em>A value matches</em>, for example <code>amount</code> is more than <code>10000</code>. The step is drawn as a branch: <strong>Yes</strong> runs it, <strong>No</strong> skips it.</li>
 <li><strong>Reorder.</strong> Drag a card, or use Move up / Move down in its menu.</li>
 <li><strong>Fix problems.</strong> A step's problems show in red on its card. The form will not save until they are fixed.<img class="shot" src="assets/problems.png" alt="A step with a problem shown in red" loading="lazy"></li>
-</ol></section>
+</ol>
+
+<h3 id="parallel">Review a purchase in parallel</h3>
+<p>For a team review between the two approvals, click <strong>+</strong> after the line manager and choose <strong>Parallel review</strong>. Legal and IT are already selected. Add Finance under <strong>Teams</strong> and set <strong>Remind after</strong> to two days.</p>
+<video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="parallel"
+       poster="videos/02-parallel-review.jpg" src="videos/02-parallel-review.mp4"></video>
+<p><a href="videos/#parallel">Set up a parallel review (0:37) · Transcript and download</a></p>
+</section>
 
 <section id="test"><h2><span class="n">8</span>Test it before saving</h2>
-<p>Click <strong>Test it as…</strong> above the canvas. Nothing is saved or sent.</p>
+<p>Try the original two approvals without the parallel review. Set the director’s <strong>Only when</strong> condition to <strong>Amount (HKD) is more than 10000</strong>. Click <strong>Test it as…</strong> above the canvas. Nothing is saved or sent.</p>
+<video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-label="Test a conditional approval"
+       poster="videos/03-conditional-approval.jpg" src="videos/03-conditional-approval.mp4"></video>
+<p><a href="videos/#condition">Test a conditional approval (1:02) · Transcript and download</a></p>
 <ol class="how">
-<li>Fill in starting values, for example amount 25000. You can also load a real item if your definition provides a loader.</li>
-<li><strong>Next step</strong> runs one card. <strong>Run all</strong> runs to the end or to the next decision. <strong>Reset</strong> starts over.</li>
-<li>When a step has more than one outcome, the run pauses and asks which one to take, like a breakpoint.</li>
-<li>The run log shows each decision, what the step read, and why a step was skipped. Click a row to highlight its card.</li>
+<li>Enter <code>10000</code> for the amount. You can also load a real item if your definition provides a loader.</li>
+<li>Click <strong>Run all</strong> to run to the next decision or the end of the flow. Here the test pauses for the line manager.</li>
+<li>Approve as the manager and click <strong>Next step</strong>. Check the run log to see why the director was skipped. Click <strong>Reset</strong> and repeat with <code>25000</code>. This time the flow waits for the director.</li>
+<li>Click a row in the run log to highlight its card and inspect the decision.</li>
 </ol>
 <img class="shot" src="assets/test-it-as.png" alt="Test it as: paused at a decision, with the run log" loading="lazy"></section>
 

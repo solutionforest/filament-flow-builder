@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approval flow videos | Filament Flow Builder</title>
+    <meta name="description" content="Watch three short Filament Flow Builder tutorials on ordering approval cards, setting up parallel reviews and testing purchase amounts before saving.">
+    <link rel="canonical" href="https://solutionforest.github.io/filament-flow-builder/videos/">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="../">Filament Flow Builder</a>
+            <nav aria-label="Main navigation">
+                <a href="../guide.html">User guide</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container guide">
+        <p class="platform">Video tutorials · Filament v5</p>
+        <h1>Design a purchase approval flow</h1>
+        <p>Set up a flow where the line manager approves a purchase before the director. Then try two variations. You can add a team review or reserve the director’s time for larger purchases.</p>
+        <p>Each video includes English narration, on-screen captions and a transcript.</p>
+        <ol>
+            <li><a href="#approvals">Add and reorder approvals</a> (0:31)</li>
+            <li><a href="#parallel">Set up a parallel review</a> (0:37)</li>
+            <li><a href="#condition">Test a conditional approval</a> (1:02)</li>
+        </ol>
+
+        <section id="approvals" aria-labelledby="approvals-title">
+            <h2 id="approvals-title">1. Add and reorder approvals</h2>
+            <video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="approvals-title"
+                   poster="01-add-and-reorder.jpg" src="01-add-and-reorder.mp4"></video>
+            <details>
+                <summary>Transcript</summary>
+                <p>Who signs off after the line manager? Click the plus above the manager and choose Approval. The red card tells you what’s missing.</p>
+                <p>Name the step Director, then open Approvers. Choose Director. The warning disappears.</p>
+                <p>The director is first. Let’s move that card down. Drag the handle to the plus below the line manager. Check the step numbers. The manager now goes first. Click Save to keep the new order.</p>
+            </details>
+            <p><a download href="01-add-and-reorder.mp4">Download the approvals video (MP4)</a></p>
+        </section>
+
+        <section id="parallel" aria-labelledby="parallel-title">
+            <h2 id="parallel-title">2. Set up a parallel review</h2>
+            <video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="parallel-title"
+                   poster="02-parallel-review.jpg" src="02-parallel-review.mp4"></video>
+            <details>
+                <summary>Transcript</summary>
+                <p>Can three teams review a purchase at the same time? Click the plus after the line manager. Choose Parallel review.</p>
+                <p>In this example, Legal and IT are already selected. Open Teams and add Finance. All three teams now share one step. Under Remind after, enter two days. Check the card for the reminder and the list of teams.</p>
+                <p>Each team must approve before the director can act. “Request changes” sends the purchase back to the start. Click Save to keep the parallel review.</p>
+            </details>
+            <p><a download href="02-parallel-review.mp4">Download the parallel review video (MP4)</a></p>
+            <p>The card records which teams must approve and when to remind them. Your app <a href="../guide.html#5-actions-how-approve-and-request-changes-work">counts the approvals</a> and sends reminders.</p>
+        </section>
+
+        <section id="condition" aria-labelledby="condition-title">
+            <h2 id="condition-title">3. Test a conditional approval</h2>
+            <video class="shot" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="condition-title"
+                   poster="03-conditional-approval.jpg" src="03-conditional-approval.mp4"></video>
+            <details>
+                <summary>Transcript</summary>
+                <p>Which purchases need a director’s approval? Select the Director card. Under “Only when”, choose “A value matches”. Keep Amount as the field and choose “is more than”. Enter 10000 in “Compared with”. Yes leads to the director. No skips that step.</p>
+                <p>Before saving, click “Test it as…”. Try exactly HKD 10,000. Click Run all. The test pauses for the manager. Choose Approve, then click Next step. The director is skipped. The amount equals the limit.</p>
+                <p>Click Reset and try HKD 25,000. Run the test and approve as the manager again. Click Next step. This time the director must decide. The run log shows who’s next and why.</p>
+                <p>Choose Approve to reach Order placed. Stop testing to return to the editor. The test saved nothing and sent no requests.</p>
+            </details>
+            <p><a download href="03-conditional-approval.mp4">Download the conditional approval video (MP4)</a></p>
+        </section>
+    </main>
+    <footer>
+        <div class="container">MIT licensed · Built by <a href="https://github.com/solutionforest">Solution Forest</a> · <a href="https://github.com/solutionforest/filament-flow-builder">Source on GitHub</a></div>
+    </footer>
+</body>
+</html>
