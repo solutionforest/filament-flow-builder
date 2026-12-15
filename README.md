@@ -6,6 +6,7 @@
 [![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen.svg)](phpstan.neon)
 [![CI](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-d97706.svg)](https://solutionforest.github.io/filament-flow-builder/)
 
 <p align="center">
   <img src="docs/images/social-cover.jpg" alt="Filament Flow Builder — card-based approval flows for Filament v5" width="100%">
@@ -25,11 +26,11 @@ php artisan filament:assets
 
 Standalone Filament plugin — no other package required, no database tables of its own. A flow is plain JSON you store. **MIT**.
 
+> **Website:** [solutionforest.github.io/filament-flow-builder](https://solutionforest.github.io/filament-flow-builder/)
+
 > **Building a real process?** Read the **[usage guide](docs/guide.md)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.
 
 > **Contributing:** this repository is the source of truth. Open [issues](https://github.com/solutionforest/filament-flow-builder/issues) and [pull requests](https://github.com/solutionforest/filament-flow-builder/pulls) here — see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-**Social / SEO image:** [`docs/images/social-cover.jpg`](docs/images/social-cover.jpg) (1280×720). Set it as the GitHub **Social preview** under *Settings → General → Social preview* so repo links show this cover on X, LinkedIn, Slack and Discord.
 
 ---
 
@@ -909,7 +910,7 @@ cd filament-flow-builder
 composer install
 composer serve      # http://127.0.0.1:8090/admin/purchase-flow, the workbench panel
 composer test       # Pest
-composer analyse    # PHPStan level 9
+composer analyse    # PHPStan level 10
 composer format     # Pint
 ```
 
