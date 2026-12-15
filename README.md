@@ -28,6 +28,8 @@ Standalone Filament plugin — no other package required, no database tables of 
 
 > **Website:** [solutionforest.github.io/filament-flow-builder](https://solutionforest.github.io/filament-flow-builder/)
 
+> [Watch three short tutorials](https://solutionforest.github.io/filament-flow-builder/videos/) to add and reorder approvals, set up a parallel review and test when a purchase needs the director’s approval.
+
 > **Using an AI coding agent?** Point it at [SKILLS.md](SKILLS.md): short recipes for installing, adding steps and conditions, and running flows.
 
 > **Building a real process?** Read the **[usage guide](https://solutionforest.github.io/filament-flow-builder/guide.html)** (purchase requests): approvers, status, Approve / Request changes, any / all / count / every-team rules, mid-flight failures, audit log, notifications and reminders.

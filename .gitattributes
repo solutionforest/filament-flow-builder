@@ -2,6 +2,7 @@
 /.github export-ignore
 /docs export-ignore
 /examples export-ignore
+/site/videos export-ignore
 /tests export-ignore
 /workbench export-ignore
 /testbench.yaml export-ignore
