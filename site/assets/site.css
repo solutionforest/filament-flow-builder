@@ -5,9 +5,11 @@ body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;b
 a{color:var(--accent)}
 .container{max-width:1040px;margin:0 auto;padding:0 20px}
 .site-header{border-bottom:1px solid var(--border)}
-.header-content{display:flex;justify-content:space-between;align-items:center;height:60px}
-.brand{font-weight:700;color:var(--fg);text-decoration:none}
-nav a{margin-left:20px;color:var(--fg);text-decoration:none}
+.header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;min-height:60px;padding-block:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--fg);text-decoration:none}
+.site-header nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--fg);text-decoration:none}
+@media(max-width:400px){.site-header nav{font-size:.875rem;column-gap:12px}}
 .hero{padding:56px 0 32px}
 .hero h1{font-size:2.4rem;line-height:1.15;margin:.2em 0}
 .platform{color:var(--accent);font-weight:600;margin:0}
