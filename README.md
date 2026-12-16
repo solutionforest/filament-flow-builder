@@ -1,4 +1,4 @@
-# Filament Flow Builder
+# <img src="site/assets/flow-builder.svg" width="36" height="36" align="top" alt=""> Filament Flow Builder
 
 [![Latest tag](https://img.shields.io/github/v/tag/solutionforest/filament-flow-builder)](https://github.com/solutionforest/filament-flow-builder/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
