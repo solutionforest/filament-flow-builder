@@ -1,4 +1,4 @@
-# <img src="site/assets/flow-builder.svg" width="36" height="36" align="top" alt=""> Filament Flow Builder
+# <img src="https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/site/assets/flow-builder.svg" width="36" height="36" align="top" alt=""> Filament Flow Builder
 
 [![Latest tag](https://img.shields.io/github/v/tag/solutionforest/filament-flow-builder)](https://github.com/solutionforest/filament-flow-builder/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -8,8 +8,8 @@
 [![CI](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/solutionforest/filament-flow-builder/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-d97706.svg)](https://solutionforest.github.io/filament-flow-builder/)
 
-<p align="center">
-  <img src="docs/images/social-cover.jpg" alt="Filament Flow Builder — card-based approval flows for Filament v5" width="100%">
+<p align="center" class="filament-hidden">
+  <img src="https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/social-cover.jpg" alt="Filament Flow Builder — card-based approval flows for Filament v5" width="100%">
 </p>
 
 Card-based **approval and workflow builder for Filament v5**. Define step types and conditions in PHP; let editors design approval chains, review steps and sign-offs in the panel — drag steps, add conditions, set reminders, test a flow, then run it.
@@ -22,7 +22,7 @@ php artisan filament:assets
 
 **You** define which steps and conditions a flow may use. **Your users** design flows in the panel: add steps with "+", reorder them, branch with conditions, try a flow before saving. A small runner moves real items through a saved flow and fires events. Notifications, tasks and side effects stay in your app.
 
-![The builder: Start, four steps (one of them conditional), Finish, and the settings panel of the selected step](docs/images/builder.png)
+![The builder: Start, four steps (one of them conditional), Finish, and the settings panel of the selected step](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/builder.png)
 
 Standalone Filament plugin — no other package required, no database tables of its own. A flow is plain JSON you store. **MIT**.
 
@@ -318,7 +318,7 @@ public static function form(Schema $schema): Schema
 
 That is all. Create a record, and the builder appears in the form:
 
-![The resource's edit page with the builder in the form](docs/images/edit-page.png)
+![The resource's edit page with the builder in the form](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/edit-page.png)
 
 ---
 
@@ -328,13 +328,13 @@ That is all. Create a record, and the builder appears in the form:
 
 Every "+" between two cards opens the step types your definition allows, and their presets.
 
-![The "+" menu](docs/images/add-step.png)
+![The "+" menu](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/add-step.png)
 
 ### A step's settings
 
 Select a card to open its settings. For the built-in Approval step these are the name, the approvers, how many must approve, a reminder, and "Only when …". The panel also shows where each outcome leads.
 
-<img src="docs/images/step-panel.png" alt="The settings panel of an approval step" width="352">
+<img src="https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/step-panel.png" alt="The settings panel of an approval step" width="352">
 
 ### Conditions
 
@@ -344,13 +344,13 @@ A step with a condition is drawn as a branch. **Yes** runs the step. **No** skip
 
 When your definition declares `settingsSchema()`, the Start card becomes clickable and opens the flow's own settings. `startSummary()` puts chips on the card.
 
-![Flow settings on the Start card](docs/images/flow-settings.png)
+![Flow settings on the Start card](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/flow-settings.png)
 
 ### Problems
 
 Each problem shows in red on its card. The form will not save until they are fixed.
 
-![A step with a problem](docs/images/problems.png)
+![A step with a problem](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/problems.png)
 
 ### Test it as…
 
@@ -364,13 +364,13 @@ A test run on the canvas itself, stepped through like a debugger. **Test it as�
 
 Choosing a card to change it, or **Stop testing**, ends the test. In code: `$definition->play($flow, $input, ['step-id' => new Decision('outcome-key', Decision::RECORD)])` returns a `DryRun\Simulation` that pauses at missing decisions (`Simulation::WAITING`); `simulate($flow, $input, ['step-id' => 'outcome-key'])` still takes the first way forward and never pauses; `dryRun()` still returns the text version.
 
-![Test it as…: paused at a decision, with the run log](docs/images/test-it-as.png)
+![Test it as…: paused at a decision, with the run log](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/test-it-as.png)
 
-<img src="docs/images/test-run-phone.png" alt="The run log in the phone bottom sheet" width="320">
+<img src="https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/test-run-phone.png" alt="The run log in the phone bottom sheet" width="320">
 
 ### Dark mode
 
-![Dark mode](docs/images/dark.png)
+![Dark mode](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/dark.png)
 
 ---
 
@@ -663,7 +663,7 @@ A page that needs a definition built with context (the current tenant, a record 
 
 The [usage guide](docs/guide.md) explains it piece by piece.
 
-![A request's status and its audit log](docs/images/example-history.png)
+![A request's status and its audit log](https://raw.githubusercontent.com/solutionforest/filament-flow-builder/main/docs/images/example-history.png)
 
 | Question | Where the guide answers it |
 |---|---|
